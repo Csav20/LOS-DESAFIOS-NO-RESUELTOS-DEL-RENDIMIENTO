@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMT/SIR Training Cards - Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --accent-gold: #f0c14b;
+            --accent-cyan: #00f5ff;
+            --accent-magenta: #ff00aa;
+            --verde: #00ff88;
+            --azul: #00aaff;
+            --amarillo: #ffcc00;
+            --purpura: #aa55ff;
+            --naranja: #ff6633;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --glass: rgba(255,255,255,0.03);
+            --glass-border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Barlow', sans-serif; background: var(--bg-deep); min-height: 100vh; overflow-x: hidden; color: var(--text-primary); }
+        
+        /* Background Effects */
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px); background-size: 50px 50px; pointer-events: none; z-index: 0; }
+        .bg-glow { position: fixed; border-radius: 50%; filter: blur(150px); opacity: 0.4; pointer-events: none; z-index: 0; }
+        .glow-1 { width: 600px; height: 600px; background: var(--accent-cyan); top: -200px; left: -200px; animation: pulse 8s ease-in-out infinite; }
+        .glow-2 { width: 500px; height: 500px; background: var(--accent-magenta); bottom: -150px; right: -150px; animation: pulse 8s ease-in-out infinite 2s; }
+        .glow-3 { width: 400px; height: 400px; background: var(--accent-gold); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse 8s ease-in-out infinite 4s; }
+        @keyframes pulse { 0%, 100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+        
+        /* Particles */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--accent-cyan); border-radius: 50%; animation: float 15s linear infinite; opacity: 0.6; }
+        .particle:nth-child(2n) { background: var(--accent-magenta); animation-duration: 20s; }
+        .particle:nth-child(3n) { background: var(--accent-gold); animation-duration: 25s; }
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: -3s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: -6s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: -9s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: -12s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: -15s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: -18s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: -21s; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+        
+        /* Container */
+        .container { max-width: 1800px; margin: 0 auto; padding: 30px 20px; position: relative; z-index: 10; }
+        
+        /* Header */
+        header { text-align: center; margin-bottom: 50px; }
+        .logo-ring { width: 120px; height: 120px; border: 3px solid transparent; border-radius: 50%; background: linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box, linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta), var(--accent-gold)) border-box; display: flex; align-items: center; justify-content: center; animation: rotate 10s linear infinite; margin: 0 auto 20px; }
+        .logo-inner { width: 100px; height: 100px; background: linear-gradient(135deg, var(--bg-card), var(--bg-deep)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 2.2em; letter-spacing: 2px; color: var(--accent-cyan); text-shadow: 0 0 30px var(--accent-cyan); }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 4em; letter-spacing: 8px; margin-bottom: 10px; background: linear-gradient(90deg, var(--accent-cyan), var(--text-primary), var(--accent-magenta)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 4s linear infinite; }
+        @keyframes textShine { to { background-position: 200% center; } }
+        header p { font-size: 1.1em; color: var(--text-secondary); font-weight: 300; letter-spacing: 3px; text-transform: uppercase; }
+        
+        /* Badges */
+        .badge-row { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        .holo-badge { padding: 10px 25px; background: linear-gradient(135deg, rgba(0,245,255,0.1), rgba(255,0,170,0.1)); border: 1px solid rgba(0,245,255,0.3); border-radius: 50px; font-size: 0.8em; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; position: relative; overflow: hidden; }
+        .holo-badge::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(45deg); animation: holoShine 3s ease-in-out infinite; }
+        @keyframes holoShine { 0%, 100% { transform: translateX(-100%) rotate(45deg); } 50% { transform: translateX(100%) rotate(45deg); } }
+        
+        /* Stats Panel */
+        .stats-panel { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; margin-bottom: 30px; position: relative; overflow: hidden; }
+        .stats-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--verde), var(--azul), var(--amarillo), var(--purpura), var(--naranja)); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        .stat-item { text-align: center; padding: 20px; background: rgba(255,255,255,0.02); border-radius: 15px; border: 1px solid var(--glass-border); transition: all 0.3s ease; }
+        .stat-item:hover { transform: translateY(-5px); border-color: var(--accent-cyan); box-shadow: 0 10px 40px rgba(0,245,255,0.2); }
+        .stat-icon { font-size: 2em; margin-bottom: 10px; display: block; }
+        .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 3em; line-height: 1; margin-bottom: 5px; }
+        .stat-item.verde .stat-number { color: var(--verde); }
+        .stat-item.azul .stat-number { color: var(--azul); }
+        .stat-item.amarillo .stat-number { color: var(--amarillo); }
+        .stat-item.purpura .stat-number { color: var(--purpura); }
+        .stat-item.naranja .stat-number { color: var(--naranja); }
+        .stat-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 2px; color: var(--text-secondary); }
+        
+        /* Filters */
+        .filters { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 40px; padding: 20px; background: var(--glass); backdrop-filter: blur(20px); border-radius: 60px; border: 1px solid var(--glass-border); }
+        .filter-btn { padding: 12px 28px; border: 2px solid var(--glass-border); background: transparent; border-radius: 50px; cursor: pointer; font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 0.9em; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .filter-btn:hover { transform: translateY(-3px) scale(1.05); color: var(--text-primary); }
+        .filter-btn.active { color: var(--bg-deep); border-color: transparent; transform: scale(1.05); font-weight: 700; }
+        .filter-btn.all.active { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); }
+        .filter-btn.verde.active { background: var(--verde); }
+        .filter-btn.azul.active { background: var(--azul); }
+        .filter-btn.amarillo.active { background: var(--amarillo); color: #000; }
+        .filter-btn.purpura.active { background: var(--purpura); }
+        .filter-btn.naranja.active { background: var(--naranja); }
+        
+        /* Card Grid */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 35px; }
+        
+        /* Cards */
+        .card-container { perspective: 2000px; min-height: 720px; }
+        .card { width: 100%; min-height: 720px; position: relative; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+        .card:hover { transform: rotateY(5deg) rotateX(2deg); }
+        .card.flipped { transform: rotateY(180deg); }
+        .card.flipped:hover { transform: rotateY(175deg) rotateX(2deg); }
+        .card-face { position: absolute; width: 100%; min-height: 720px; backface-visibility: hidden; border-radius: 25px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--glass-border); }
+        .card-back { transform: rotateY(180deg); }
+        
+        /* Card Top Bar */
+        .card-topbar { height: 8px; width: 100%; }
+        .card-topbar.verde { background: linear-gradient(90deg, var(--verde), #00cc6a); }
+        .card-topbar.azul { background: linear-gradient(90deg, var(--azul), #0088dd); }
+        .card-topbar.amarillo { background: linear-gradient(90deg, var(--amarillo), #ffaa00); }
+        .card-topbar.purpura { background: linear-gradient(90deg, var(--purpura), #8833ee); }
+        .card-topbar.naranja { background: linear-gradient(90deg, var(--naranja), #ff4411); }
+        
+        /* Card Header */
+        .card-header { padding: 25px 25px 15px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .card-id { font-family: 'Fira Code', monospace; font-size: 1.8em; font-weight: 700; padding: 8px 18px; border-radius: 10px; display: inline-block; }
+        .card-id.verde { background: rgba(0,255,136,0.15); color: var(--verde); border: 1px solid var(--verde); }
+        .card-id.azul { background: rgba(0,170,255,0.15); color: var(--azul); border: 1px solid var(--azul); }
+        .card-id.amarillo { background: rgba(255,204,0,0.15); color: var(--amarillo); border: 1px solid var(--amarillo); }
+        .card-id.purpura { background: rgba(170,85,255,0.15); color: var(--purpura); border: 1px solid var(--purpura); }
+        .card-id.naranja { background: rgba(255,102,51,0.15); color: var(--naranja); border: 1px solid var(--naranja); }
+        .card-category { font-size: 0.7em; text-transform: uppercase; letter-spacing: 2px; color: var(--text-secondary); margin-top: 8px; }
+        .card-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .difficulty-badge { padding: 6px 14px; border-radius: 20px; font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .difficulty-badge.basica { background: rgba(0,255,136,0.2); color: var(--verde); }
+        .difficulty-badge.intermedia { background: rgba(255,204,0,0.2); color: var(--amarillo); }
+        .difficulty-badge.avanzada { background: rgba(255,102,51,0.2); color: var(--naranja); }
+        .verified-badge { display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: linear-gradient(135deg, rgba(240,193,75,0.2), rgba(240,193,75,0.1)); border: 1px solid var(--accent-gold); border-radius: 20px; font-size: 0.65em; font-weight: 600; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Card Title */
+        .card-title-section { padding: 0 25px 20px; border-bottom: 1px solid var(--glass-border); }
+        .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9em; letter-spacing: 2px; line-height: 1.1; }
+        
+        /* Card Visual */
+        .card-visual { height: 100px; margin: 20px 25px; background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.05)); border-radius: 15px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid var(--glass-border); }
+        .card-visual::before { content: ''; position: absolute; width: 150%; height: 150%; background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.05), transparent); animation: visualRotate 10s linear infinite; }
+        @keyframes visualRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .visual-icon { font-size: 3.5em; position: relative; z-index: 1; filter: drop-shadow(0 0 20px currentColor); }
+        .card-visual.verde .visual-icon { color: var(--verde); }
+        .card-visual.azul .visual-icon { color: var(--azul); }
+        .card-visual.amarillo .visual-icon { color: var(--amarillo); }
+        .card-visual.purpura .visual-icon { color: var(--purpura); }
+        .card-visual.naranja .visual-icon { color: var(--naranja); }
+        
+        /* Card Content */
+        .card-content { flex: 1; padding: 0 25px; overflow-y: auto; font-size: 0.95em; line-height: 1.6; color: var(--text-secondary); }
+        .card-content h4 { color: var(--text-primary); font-size: 1.1em; margin: 15px 0 10px; font-weight: 700; }
+        .card-content h4:first-child { margin-top: 0; }
+        .card-content ul, .card-content ol { margin: 10px 0; padding-left: 20px; }
+        .card-content li { margin: 6px 0; }
+        .card-content p { margin: 10px 0; }
+        
+        /* Special Boxes */
+        .timing-box { background: linear-gradient(135deg, rgba(255,204,0,0.1), rgba(255,170,0,0.05)); border-left: 4px solid var(--amarillo); padding: 12px 15px; border-radius: 0 10px 10px 0; margin: 15px 0; font-weight: 500; color: var(--amarillo); }
+        .evidence-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, rgba(240,193,75,0.15), rgba(240,193,75,0.05)); border: 1px solid rgba(240,193,75,0.3); padding: 8px 14px; border-radius: 8px; font-size: 0.85em; color: var(--accent-gold); margin: 10px 0; }
+        .macro-box { background: linear-gradient(135deg, rgba(0,170,255,0.1), rgba(0,136,221,0.05)); border-left: 4px solid var(--azul); padding: 12px 15px; border-radius: 0 10px 10px 0; margin: 15px 0; color: var(--azul); }
+        .warning-box { background: linear-gradient(135deg, rgba(255,102,51,0.1), rgba(255,68,17,0.05)); border-left: 4px solid var(--naranja); padding: 12px 15px; border-radius: 0 10px 10px 0; margin: 15px 0; color: var(--naranja); }
+        
+        /* Timeline */
+        .timeline { position: relative; padding-left: 25px; margin: 15px 0; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 5px; bottom: 5px; width: 2px; background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-magenta)); }
+        .timeline-item { position: relative; margin: 12px 0; padding: 10px 15px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+        .timeline-item::before { content: ''; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: var(--accent-cyan); border-radius: 50%; box-shadow: 0 0 10px var(--accent-cyan); }
+        
+        /* Card Footer */
+        .card-footer { padding: 15px 25px; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); }
+        .author-info { font-size: 0.75em; color: var(--text-secondary); }
+        .author-info strong { color: var(--accent-gold); }
+        .flip-hint { font-size: 0.75em; color: var(--accent-cyan); animation: hintPulse 2s ease-in-out infinite; }
+        @keyframes hintPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        
+        /* Back Header */
+        .back-header { padding: 20px 25px; background: linear-gradient(135deg, rgba(0,245,255,0.1), rgba(255,0,170,0.05)); border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+        .back-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.5em; letter-spacing: 3px; color: var(--accent-cyan); }
+        
+        /* Floating Counter */
+        .floating-counter { position: fixed; top: 20px; right: 20px; z-index: 1000; background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 15px 25px; border-radius: 50px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        .counter-number { font-family: 'Bebas Neue', sans-serif; font-size: 2em; color: var(--accent-cyan); }
+        .counter-label { font-size: 0.8em; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Motivational Tooltip */
+        .motivational-tooltip { position: fixed; bottom: 30px; right: 30px; z-index: 1000; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); padding: 15px 25px; border-radius: 15px; max-width: 300px; font-weight: 500; color: var(--bg-deep); box-shadow: 0 10px 40px rgba(0,245,255,0.3); transform: translateX(150%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .motivational-tooltip.show { transform: translateX(0); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; letter-spacing: 4px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .floating-counter { top: auto; bottom: 80px; right: 15px; padding: 10px 18px; }
+            .motivational-tooltip { bottom: 15px; right: 15px; left: 15px; max-width: none; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent-cyan), var(--accent-magenta)); border-radius: 4px; }
+        .card-content::-webkit-scrollbar { width: 4px; }
+        .card-content::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+    <div class="particles"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+    
+    <div class="floating-counter">
+        <span class="counter-number" id="cardCount">60</span>
+        <span class="counter-label">Tarjetas<br>Visibles</span>
+    </div>
+    
+    <div class="motivational-tooltip" id="motivationalTooltip"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-ring"><div class="logo-inner">SMT</div></div>
+            <h1>TRAINING CARDS</h1>
+            <p>Sistema de Entrenamiento SMT/SIR • 60 Protocolos Validados</p>
+            <div class="badge-row">
+                <div class="holo-badge">✓ Basado en Evidencia</div>
+                <div class="holo-badge">⚡ Actualizado 2024</div>
+                <div class="holo-badge">🎯 Protocolos SMT</div>
+            </div>
+        </header>
+        
+        <div class="stats-panel">
+            <div class="stats-grid">
+                <div class="stat-item verde"><span class="stat-icon">🥗</span><div class="stat-number">15</div><div class="stat-label">Nutrición</div></div>
+                <div class="stat-item azul"><span class="stat-icon">🦴</span><div class="stat-number">20</div><div class="stat-label">Stiffness</div></div>
+                <div class="stat-item amarillo"><span class="stat-icon">⚡</span><div class="stat-number">10</div><div class="stat-label">Neural</div></div>
+                <div class="stat-item purpura"><span class="stat-icon">🔥</span><div class="stat-number">10</div><div class="stat-label">Metabólico</div></div>
+                <div class="stat-item naranja"><span class="stat-icon">🚨</span><div class="stat-number">5</div><div class="stat-label">Emergencia</div></div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn all active" onclick="filterCards('all')">🎴 Todas</button>
+            <button class="filter-btn verde" onclick="filterCards('verde')">🥗 Nutrición</button>
+            <button class="filter-btn azul" onclick="filterCards('azul')">🦴 Stiffness</button>
+            <button class="filter-btn amarillo" onclick="filterCards('amarillo')">⚡ Neural</button>
+            <button class="filter-btn purpura" onclick="filterCards('purpura')">🔥 Metabólico</button>
+            <button class="filter-btn naranja" onclick="filterCards('naranja')">🚨 Emergencia</button>
+        </div>
+        
+        <div class="card-grid" id="cardGrid"></div>
+    </div>
+    <script>
+const categoryIcons = { verde: '🥗', azul: '🦴', amarillo: '⚡', purpura: '🔥', naranja: '🚨' };
+const categoryNames = { verde: 'NUTRICIÓN', azul: 'STIFFNESS', amarillo: 'NEURAL', purpura: 'METABÓLICO', naranja: 'EMERGENCIA' };
+const cards = [
+{id:'N-01',category:'verde',difficulty:'Básica',title:'Protocolo Básico Colágeno',front:'<h4>🎯 Objetivo</h4><p>Optimizar síntesis de colágeno para tendones y ligamentos.</p><div class="timing-box">⏱️ 45-60 min PRE-ENTRENO | 💊 15-20g colágeno + 50mg Vit C</div><h4>📋 Protocolo</h4><ul><li><strong>Dosis:</strong> 15-20g colágeno hidrolizado</li><li><strong>Vitamina C:</strong> 50-100mg</li><li><strong>Timing:</strong> 45-60 min antes</li><li><strong>Duración:</strong> Mín 8-12 semanas</li></ul><div class="evidence-badge">⭐ Shaw et al. 2017 | +100% síntesis</div>',back:'<h4>🔬 Ciencia del Timing</h4><div class="timeline"><div class="timeline-item"><strong>T-60:</strong> Ingerir colágeno + Vit C</div><div class="timeline-item"><strong>T-45:</strong> Aminoácidos en sangre</div><div class="timeline-item"><strong>T-0:</strong> Pico durante carga</div></div><h4>💡 Tips</h4><ul><li>Tipo I para tendones</li><li>Tipo II para cartílago</li><li>Evitar con proteínas completas</li></ul><div class="warning-box">⚠️ Sin Vit C = -50% absorción</div>'},
+{id:'N-02',category:'verde',difficulty:'Básica',title:'Smoothie Pre-Entreno',front:'<h4>🥤 Receta Base</h4><ul><li>200ml leche almendras</li><li>1 scoop colágeno (15-20g)</li><li>1 naranja o 100g fresas</li><li>½ plátano</li><li>5g miel (opcional)</li></ul><div class="timing-box">⏱️ 50-60 min pre-entreno</div><div class="macro-box">📊 ~180 kcal | 18g prot | 25g carbs</div>',back:'<h4>🔄 Variaciones</h4><p><strong>🌱 Vegana:</strong> Colágeno vegano + leche soja</p><p><strong>🔥 Low-carb:</strong> Sin plátano, +aguacate</p><p><strong>💪 Master 35+:</strong> +5g creatina, +curcumina</p><h4>📅 Timing</h4><ul><li>Días entreno: Smoothie completo</li><li>Días descanso: Solo colágeno + Vit C</li></ul>'},
+{id:'N-03',category:'verde',difficulty:'Intermedia',title:'Protocolo Post-Entreno',front:'<h4>🎯 Ventana Anabólica</h4><p>Maximizar recuperación y síntesis proteica.</p><div class="timing-box">⏱️ 0-45 min post-entreno</div><h4>📊 Macros</h4><ul><li><strong>Proteína:</strong> 0.4-0.5g/kg</li><li><strong>Carbohidratos:</strong> 0.8-1.2g/kg</li><li><strong>Ratio:</strong> 2:1 a 3:1</li></ul><div class="evidence-badge">⭐ Aragon & Schoenfeld 2013</div>',back:'<h4>🍽️ Opciones</h4><p><strong>Shake:</strong> Whey 30g + plátano + avena 40g</p><p><strong>Comida:</strong> Arroz 150g + pollo 150g</p><p><strong>Rápida:</strong> Leche chocolate 500ml + banana</p><h4>📊 Por Fase SMT</h4><ul><li><strong>F1-2:</strong> +carbos (3:1)</li><li><strong>F3:</strong> Equilibrado (2:1)</li><li><strong>F4:</strong> +proteína (1.5:1)</li></ul>'},
+{id:'N-04',category:'verde',difficulty:'Intermedia',title:'Hidratación Inteligente',front:'<h4>💧 Protocolo</h4><div class="timeline"><div class="timeline-item"><strong>PRE:</strong> 5-7 ml/kg, 2-4h antes</div><div class="timeline-item"><strong>INTRA:</strong> 150-250ml c/15-20 min</div><div class="timeline-item"><strong>POST:</strong> 150% peso perdido</div></div><div class="warning-box">⚠️ -2% peso = -10-20% rendimiento</div>',back:'<h4>🧪 Electrolitos</h4><p><strong>&lt;60 min:</strong> Agua sola</p><p><strong>60-90 min:</strong> Agua + sodio</p><p><strong>&gt;90 min:</strong> Bebida deportiva</p><h4>📊 Test Sudoración</h4><ol><li>Peso pre (desnudo)</li><li>Entrenar 1h</li><li>Peso post</li><li>Tasa = diferencia/tiempo</li></ol><div class="macro-box">📏 Normal: 0.5-2.0 L/h</div>'},
+{id:'N-05',category:'verde',difficulty:'Intermedia',title:'Timing Cafeína',front:'<h4>☕ Protocolo</h4><div class="timing-box">💊 2-6 mg/kg | ⏱️ 30-60 min pre</div><h4>📊 Dosis</h4><ul><li><strong>Novato:</strong> 2-3 mg/kg</li><li><strong>Intermedio:</strong> 3-4 mg/kg</li><li><strong>Avanzado:</strong> 4-6 mg/kg</li></ul><div class="evidence-badge">⭐ +3-5% resistencia | +2-3% fuerza</div>',back:'<h4>⚡ Efectos (70kg)</h4><ul><li><strong>140mg:</strong> Alerta, focus</li><li><strong>280mg:</strong> Óptimo</li><li><strong>420mg:</strong> Máximo (riesgo)</li></ul><h4>🔄 Ciclado</h4><p><strong>ON:</strong> 3 semanas</p><p><strong>OFF:</strong> 1 semana</p><div class="warning-box">⚠️ Evitar 6h antes de dormir</div>'},
+{id:'N-06',category:'verde',difficulty:'Avanzada',title:'Ciclado Carbohidratos',front:'<h4>🔄 Periodización</h4><h4>📊 Ciclo Semanal</h4><ul><li><strong>Alto:</strong> 4-6g/kg (intenso)</li><li><strong>Medio:</strong> 2-3g/kg (moderado)</li><li><strong>Bajo:</strong> 1-1.5g/kg (descanso)</li></ul><div class="evidence-badge">⭐ Optimiza composición + rendimiento</div>',back:'<h4>📅 Ejemplo (70kg)</h4><ul><li>Lun - Fuerza: 350g</li><li>Mar - Cardio: 100g</li><li>Mié - Fuerza: 350g</li><li>Jue - Técnico: 200g</li><li>Vie - Fuerza: 350g</li><li>Sáb - HIIT: 200g</li><li>Dom - Descanso: 100g</li></ul>'},
+{id:'N-07',category:'verde',difficulty:'Básica',title:'Snacks Pre-Sueño',front:'<h4>🌙 Nutrición Nocturna</h4><p>Minimizar catabolismo durante ayuno nocturno.</p><div class="timing-box">⏱️ 30-60 min antes de dormir</div><h4>🍽️ Opciones</h4><ul><li>Requesón 150g + nueces</li><li>Caseína 25-30g + mantequilla almendras</li><li>Yogur griego + chía</li></ul>',back:'<h4>🔬 Por Qué Caseína</h4><ul><li>Digestión lenta: 6-8 horas</li><li>Liberación sostenida</li><li>Reduce catabolismo 34%</li></ul><h4>⚠️ Evitar</h4><ul><li>Carbos simples</li><li>Comidas grandes</li><li>Alcohol</li></ul><div class="evidence-badge">⭐ Res 2012 | +22% síntesis nocturna</div>'},
+{id:'N-08',category:'verde',difficulty:'Intermedia',title:'Stack Antiinflamatorio',front:'<h4>🌿 Protocolo</h4><h4>💊 Stack Diario</h4><ul><li><strong>Curcumina:</strong> 500-1000mg + piperina</li><li><strong>Omega-3:</strong> 3-6g EPA+DHA</li><li><strong>Jengibre:</strong> 2-4g</li><li><strong>Tart Cherry:</strong> 480mg</li></ul>',back:'<h4>⏰ Timing</h4><p><strong>Curcumina:</strong> Con grasas (+2000%)</p><p><strong>Omega-3:</strong> Con comida</p><p><strong>Jengibre:</strong> Pre-entreno (-25% dolor)</p><p><strong>Tart Cherry:</strong> Post o pre-sueño</p><div class="warning-box">⚠️ Evitar AINES + suplementos</div>'},
+{id:'N-09',category:'verde',difficulty:'Avanzada',title:'Periodización Nutricional',front:'<h4>📊 Nutrición por Fase</h4><div class="timeline"><div class="timeline-item"><strong>F1:</strong> +200-300 kcal | Prot 1.8g/kg</div><div class="timeline-item"><strong>F2:</strong> Mantenimiento | Prot 2.0g/kg</div><div class="timeline-item"><strong>F3:</strong> -200 kcal | Prot 2.2g/kg</div><div class="timeline-item"><strong>F4:</strong> Variable según competencia</div></div>',back:'<h4>🎯 Ajustes</h4><p><strong>Hipertrofia (F1-2):</strong></p><ul><li>TDEE + 10-15%</li><li>Carbos: 4-6g/kg</li></ul><p><strong>Definición (F3-4):</strong></p><ul><li>TDEE - 15-20%</li><li>Prot: 2.3-2.5g/kg</li></ul>'},
+{id:'N-10',category:'verde',difficulty:'Básica',title:'Meal Prep Semanal',front:'<h4>📦 Preparación Domingo</h4><h4>🍳 Proteínas (1.5-2kg)</h4><ul><li>Pollo: 800g</li><li>Carne: 500g</li><li>Pescado: 400g</li></ul><h4>🍚 Carbos</h4><ul><li>Arroz: 800g cocido</li><li>Patata: 1kg</li><li>Avena: 500g</li></ul>',back:'<h4>📋 Sistema Containers</h4><p><strong>Mínimo:</strong> 10-14</p><ul><li>5× Almuerzo</li><li>5× Cena</li><li>4× Snacks</li></ul><h4>⏱️ Tiempo: 2-3 horas</h4><div class="macro-box">💡 Cocinar proteínas juntas a 180°C</div>'},
+{id:'N-11',category:'verde',difficulty:'Intermedia',title:'Stack Suplementario',front:'<h4>💊 TIER 1 - Esenciales</h4><ul><li><strong>Whey:</strong> 25-40g post</li><li><strong>Creatina:</strong> 5g/día</li><li><strong>Omega-3:</strong> 3g EPA+DHA</li><li><strong>Vit D3:</strong> 2000-4000 UI</li><li><strong>Colágeno:</strong> 15-20g</li></ul><div class="evidence-badge">⭐ Tier 1 = Mayor evidencia</div>',back:'<h4>💊 TIER 2 - Condicionales</h4><ul><li>Cafeína, Beta-Alanina</li><li>Citrulina, Ashwagandha</li></ul><h4>💊 TIER 3 - Opcionales</h4><ul><li>HMB, Glutamina, BCAAs</li></ul><div class="warning-box">⚠️ Priorizar TIER 1 primero</div>'},
+{id:'N-12',category:'verde',difficulty:'Avanzada',title:'Micronutrientes',front:'<h4>🔬 Críticos para Atletas</h4><ul><li><strong>Hierro:</strong> Mujeres/vegetarianos</li><li><strong>Zinc:</strong> 15-30mg</li><li><strong>Magnesio:</strong> 400-600mg</li><li><strong>Vit D:</strong> >40 ng/ml</li><li><strong>B12:</strong> Crítico veganos</li></ul>',back:'<h4>🩸 Tests Recomendados</h4><ul><li>Hemograma completo</li><li>Ferritina (>50 ng/ml)</li><li>Vitamina D (>40 ng/ml)</li><li>B12 y folato</li></ul><h4>📅 Frecuencia</h4><p>Recreacional: 1x/año</p><p>Competitivo: 2-3x/año</p><div class="warning-box">⚠️ No suplementar hierro sin test</div>'},
+{id:'N-13',category:'verde',difficulty:'Básica',title:'Desayuno del Atleta',front:'<h4>🍳 4 Opciones Rápidas</h4><p><strong>1. Avena Power:</strong> 80g avena + whey + plátano</p><p><strong>2. Revuelto:</strong> 3 huevos + espinacas + pan</p><p><strong>3. Tostadas:</strong> Aguacate + huevo + jamón</p><p><strong>4. Smoothie Bowl:</strong> Yogur + berries + granola</p>',back:'<h4>📊 Macros</h4><ul><li>Avena: 550 kcal, 40g prot</li><li>Revuelto: 480 kcal, 38g prot</li><li>Tostadas: 520 kcal, 28g prot</li><li>Smoothie: 450 kcal, 30g prot</li></ul><div class="macro-box">💡 Ajustar según TDEE</div>'},
+{id:'N-14',category:'verde',difficulty:'Intermedia',title:'Estrategia Viajes',front:'<h4>✈️ Kit de Viaje</h4><ul><li>Whey (porciones)</li><li>Frutos secos (30g)</li><li>Barritas (>20g prot)</li><li>Colágeno sticks</li><li>Electrolitos</li></ul><div class="timing-box">📦 Preparar 2-3 días antes</div>',back:'<h4>🍽️ Regla 3-3-3</h4><ul><li><strong>3 comidas:</strong> Priorizar proteína</li><li><strong>3 snacks:</strong> Entre comidas</li><li><strong>3 litros:</strong> Agua mínimo</li></ul><h4>🏨 Hotel Hacks</h4><ul><li>Solicitar nevera</li><li>Buffet: huevos, avena, fruta</li></ul>'},
+{id:'N-15',category:'verde',difficulty:'Avanzada',title:'Protocolos Cutting',front:'<h4>🔪 Déficit Inteligente</h4><div class="timeline"><div class="timeline-item"><strong>S1-2:</strong> -300 kcal | Prot 2.2g/kg</div><div class="timeline-item"><strong>S3-4:</strong> -400 kcal | Prot 2.4g/kg</div><div class="timeline-item"><strong>S5-8:</strong> -500 kcal | Prot 2.5-2.8g/kg</div></div><div class="evidence-badge">⭐ Pérdida: 0.5-1% peso/sem</div>',back:'<h4>🛡️ Preservar Músculo</h4><ul><li>Proteína alta (2.3-3.1g/kg)</li><li>Mantener intensidad</li><li>Reducir volumen 30-40%</li><li>Sueño 8+ horas</li></ul><h4>⚠️ Señales Exceso</h4><ul><li>Fuerza cae >10%</li><li>Fatiga persistente</li><li>Irritabilidad</li></ul>'},
+{id:'S-01',category:'azul',difficulty:'Básica',title:'Drop Jump desde Cajón',front:'<h4>🎯 Objetivo</h4><p>Desarrollar absorción y reexpresión de fuerza.</p><div class="timing-box">📏 20-50cm | ⏱️ <250ms</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 5-8</li><li>Descanso: 2-3 min</li></ul>',back:'<h4>🎯 Técnica</h4><div class="timeline"><div class="timeline-item"><strong>Caída:</strong> Cuerpo rígido</div><div class="timeline-item"><strong>Contacto:</strong> Flexión mínima</div><div class="timeline-item"><strong>Rebote:</strong> Explosión vertical</div></div><h4>📈 Progresión</h4><ul><li>S1-2: 20cm</li><li>S3-4: 30cm</li><li>S5+: 40-50cm</li></ul>'},
+{id:'S-02',category:'azul',difficulty:'Básica',title:'Pogo Jumps',front:'<h4>🦘 Stiffness Tobillo</h4><div class="timing-box">⏱️ <180ms | 📏 10-15cm</div><h4>📋 Protocolo</h4><ul><li>Series: 3-5</li><li>Reps: 20-30</li><li>Frecuencia: 3x/sem</li></ul>',back:'<h4>🎯 Puntos Clave</h4><ul><li>Piernas rectas</li><li>Contacto metatarsos</li><li>Rebote inmediato</li></ul>'},
+{id:'S-03',category:'azul',difficulty:'Intermedia',title:'Sentadilla Pausa Isométrica',front:'<h4>⏸️ Rigidez Bajo Tensión</h4><div class="timing-box">⏱️ Pausa: 2-5s | 📏 90°</div><h4>📋 Protocolo</h4><ul><li>Series: 4-5</li><li>Reps: 3-5</li><li>Carga: 60-75% 1RM</li></ul>',back:'<h4>🎯 Posiciones</h4><ul><li>Cuarto: Inicio</li><li>Medio: Principal</li><li>Profundo: Avanzado</li></ul>'},
+{id:'S-04',category:'azul',difficulty:'Intermedia',title:'Bounds Horizontales',front:'<h4>🏃 Transferencia Horizontal</h4><div class="timing-box">📏 20-40m | ⏱️ <200ms</div><h4>📋 Protocolo</h4><ul><li>Series: 4-6</li><li>Reps: 5-8 bounds</li></ul>',back:'<h4>🎯 Técnica</h4><ul><li>Zancada amplia</li><li>Proyección 20-30°</li><li>Brazos coordinados</li></ul>'},
+{id:'S-05',category:'azul',difficulty:'Intermedia',title:'Sprints Pendiente',front:'<h4>⛰️ Hill Sprints</h4><div class="timing-box">📏 5-15° | 📐 20-40m</div><h4>📋 Protocolo</h4><ul><li>Series: 6-8</li><li>Intensidad: 95-100%</li><li>Descanso: 3-5 min</li></ul>',back:'<h4>📊 Tipos</h4><ul><li>Suave: 5-8°, velocidad</li><li>Moderada: 8-12°, balance</li><li>Empinada: 12-15°, potencia</li></ul>'},
+{id:'S-06',category:'azul',difficulty:'Intermedia',title:'Box Jumps Control',front:'<h4>📦 Control Aterrizaje</h4><div class="timing-box">📏 40-75cm | 🎯 Silencioso</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 5-6</li></ul>',back:'<h4>🎯 Técnica</h4><ul><li>Aterrizaje controlado</li><li>Sin valgo rodilla</li><li>Silencioso = correcto</li></ul>'},
+{id:'S-07',category:'azul',difficulty:'Básica',title:'Broad Jump',front:'<h4>↗️ Potencia Horizontal</h4><div class="timing-box">📏 Target: >2.5m (H) | >2.0m (M)</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 3-5</li></ul>',back:'<h4>📊 Normas</h4><ul><li>Básico: <2.3m</li><li>Intermedio: 2.3-2.7m</li><li>Avanzado: >2.7m</li></ul>'},
+{id:'S-08',category:'azul',difficulty:'Básica',title:'Calf Raises Pliométricos',front:'<h4>🦿 Stiffness Tobillo</h4><div class="timing-box">⏱️ Explosivo arriba | Controlado abajo</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 15-20</li><li>Frecuencia: 3x/sem</li></ul>',back:'<h4>📈 Progresión</h4><ol><li>Doble pierna</li><li>Desde escalón</li><li>Con carga</li><li>Una pierna</li></ol><div class="warning-box">⚠️ Progresión máx 10%/sem</div>'},
+{id:'S-09',category:'azul',difficulty:'Avanzada',title:'Depth Jump Reactivo',front:'<h4>⚡ Pliométrico Intenso</h4><div class="timing-box">📏 40-75cm | ⏱️ <200ms | RSI >2.0</div><div class="warning-box">⚠️ SOLO atletas avanzados</div>',back:'<h4>📊 Requisitos</h4><ul><li>✅ Sentadilla >1.5× BW</li><li>✅ 6+ meses plios</li><li>✅ Drop jump perfecto</li></ul><h4>📈 RSI</h4><p>RSI = Altura / Contacto</p><ul><li>>2.5: Excelente</li><li>2.0-2.5: Bueno</li><li><1.5: Trabajar base</li></ul>'},
+{id:'S-10',category:'azul',difficulty:'Intermedia',title:'Skipping A/B/C',front:'<h4>🏃 Mecánica + Stiffness</h4><div class="timing-box">📏 20-30m | ⏱️ >2 Hz</div><h4>📋 Protocolo</h4><ul><li>Series: 4-6</li><li>Distancia: 20-30m</li><li>Orden: A→B→C</li></ul>',back:'<h4>🎯 Tipos</h4><ul><li><strong>A-Skip:</strong> Rodilla 90°, metatarsos</li><li><strong>B-Skip:</strong> Extensión + garra</li><li><strong>C-Skip:</strong> Acción circular</li></ul><div class="warning-box">⚠️ Contacto <150ms | Pierna extendida</div>'},
+{id:'S-11',category:'azul',difficulty:'Intermedia',title:'Hurdle Hops',front:'<h4>🚧 Saltos Vallas</h4><div class="timing-box">📏 30-60cm | 🔢 5-8 vallas</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Vallas: 5-8</li><li>Descanso: 2-3 min</li></ul>',back:'<h4>📈 Progresión</h4><ol><li>Vallas bajas</li><li>Aumentar altura</li><li>Aumentar número</li><li>Reducir espacio</li></ol><div class="warning-box">⚠️ Rigidez constante</div>'},
+{id:'S-12',category:'azul',difficulty:'Avanzada',title:'Overspeed Training',front:'<h4>💨 Supramáximo</h4><div class="timing-box">🎯 105-110% vmax | 📏 20-40m</div><h4>⚠️ Métodos</h4><ul><li>Pendiente descendente</li><li>Banda elástica</li><li>Viento favorable</li></ul>',back:'<h4>📋 Protocolo</h4><ul><li>Series: 4-6</li><li>Distancia: 20-40m</li><li>Descanso: 3-5 min</li></ul><div class="warning-box">⚠️ ALTO RIESGO - Solo elite</div>'},
+{id:'S-13',category:'azul',difficulty:'Intermedia',title:'Pause Jumps',front:'<h4>⏸️ Stiffness Isométrico</h4><div class="timing-box">⏱️ Pausa: 2-3s | ⚡ Explosivo</div><h4>📋 Variantes</h4><ul><li>Squat pause jump</li><li>Split pause jump</li><li>Box pause jump</li></ul>',back:'<h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 5-6</li><li>Carga: 0-30% BW</li><li>Descanso: 2-3 min</li></ul><div class="warning-box">⚠️ Explosión MÁXIMA post-pausa</div>'},
+{id:'S-14',category:'azul',difficulty:'Básica',title:'Stiff Leg Walk',front:'<h4>🦿 Activación Básica</h4><div class="timing-box">📏 20-40m | 🦵 Piernas extendidas</div><h4>📋 Ejecución</h4><ul><li>Extensión completa</li><li>Contacto metatarsos</li><li>Activación glúteo</li></ul>',back:'<h4>🎯 Aplicación</h4><ul><li>Calentamiento</li><li>Pre-sesión plio</li><li>Recuperación activa</li></ul><h4>📈 Progresión</h4><ol><li>Marcha lenta</li><li>Marcha rápida</li><li>Con mini-saltos</li></ol>'},
+{id:'S-15',category:'azul',difficulty:'Avanzada',title:'Depth Jump a Cajón',front:'<h4>📦⚡ Drop + Box Jump</h4><div class="timing-box">📉 30-50cm → ⚡ 60-90cm</div><div class="warning-box">⚠️ RSI >2.5 requerido</div>',back:'<h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 3-5</li><li>Descanso: 4-5 min</li></ul><h4>📊 Requisitos</h4><ul><li>✅ Depth jump perfecto</li><li>✅ Box jump altura objetivo</li><li>✅ 1+ año plios</li></ul>'},
+{id:'S-16',category:'azul',difficulty:'Avanzada',title:'Resisted Sprints',front:'<h4>⚓ Sprints Resistencia</h4><div class="timing-box">🎯 -10-20% velocidad | 📏 20-40m</div><h4>📋 Métodos</h4><ul><li>Trineo: 10-15% BW</li><li>Paracaídas</li><li>Banda elástica</li></ul>',back:'<h4>📋 Protocolo</h4><ul><li>Series: 6-8</li><li>Distancia: 20-30m</li><li>Descanso: 3-4 min</li></ul><h4>⚡ Beneficios</h4><ul><li>Fuerza específica</li><li>Mejora aceleración</li><li>Potencia horizontal</li></ul>'},
+{id:'S-17',category:'azul',difficulty:'Intermedia',title:'Lateral Bounds',front:'<h4>↔️ Stiffness Lateral</h4><div class="timing-box">🎯 Máxima distancia | 🦵 Una pierna</div><h4>📋 Protocolo</h4><ul><li>Series: 4-5</li><li>Reps: 6-8/lado</li><li>Alternar</li></ul>',back:'<h4>🎯 Aplicación</h4><p>Deportes con cambios dirección</p><h4>📈 Progresión</h4><ol><li>Lateral hop estable</li><li>Bound continuo</li><li>Con obstáculo</li><li>Con reacción</li></ol>'},
+{id:'S-18',category:'azul',difficulty:'Avanzada',title:'Single Leg Pogo',front:'<h4>🦘 Pogo Unilateral</h4><div class="timing-box">🔢 15-25 reps | ⏱️ <150ms</div><h4>📋 Protocolo</h4><ul><li>Series: 3-4</li><li>Reps: 15-25/pierna</li><li>Descanso: 90s</li></ul>',back:'<h4>📈 Progresión</h4><ol><li>Alternado</li><li>Continuo 8-12</li><li>Continuo 15-20</li><li>Con avance</li></ol><div class="warning-box">⚠️ Dominar bilateral primero</div>'},
+{id:'S-19',category:'azul',difficulty:'Intermedia',title:'Aceleraciones 0-20m',front:'<h4>🚀 Sprints Estático</h4><div class="timing-box">📏 0-20m | 📐 Ángulo push</div><h4>📋 Protocolo</h4><ul><li>Series: 6-8</li><li>Distancia: 20m</li><li>Descanso: 2-3 min</li></ul>',back:'<h4>📊 Variantes Salida</h4><ul><li>2-point: De pie</li><li>3-point: Una mano</li><li>4-point: Tacos</li><li>Falling: Caída</li></ul><p><strong>🎯 Foco:</strong> Primeros 3-5 pasos</p>'},
+{id:'S-20',category:'azul',difficulty:'Avanzada',title:'Complejo Pliométrico',front:'<h4>🔗 Multi-Stiffness</h4><div class="timing-box">🔢 4-6 ejercicios | ⚡ Sin pausa</div>',back:'<h4>💡 Ejemplo</h4><ol><li>Drop jump × 3</li><li>Pogo × 20</li><li>Broad jump × 3</li><li>A-Skip 20m</li><li>Sprint 30m</li></ol><h4>📋 Protocolo</h4><ul><li>3-4 complejos</li><li>4-5 min entre</li></ul>'},
+{id:'A-01',category:'amarillo',difficulty:'Básica',title:'Activación Pre-Sesión OTG',front:'<h4>⚡ Preparación Neural</h4><div class="timing-box">⏱️ 5-8 min | 📍 Pre-sesión</div><h4>📋 Secuencia</h4><ol><li>Isometrías 60-70% × 6s</li><li>Activación explosiva 3-5 saltos</li><li>PAP mínimo 1×3 @ 70%</li></ol>',back:'<h4>🎯 Protocolo</h4><p><strong>F1:</strong> Iso 90° 3×6s @ 60-70%</p><p><strong>F2:</strong> Pogo 2×5</p><p><strong>F3:</strong> 1×3 @ 70% explosivo</p><div class="warning-box">⚠️ No fatiga - sesión completa</div><div class="evidence-badge">⭐ +8-12% RFD primeras series</div>'},
+{id:'A-02',category:'amarillo',difficulty:'Avanzada',title:'Drop Sets Neuronales',front:'<h4>🧠 Reclutamiento Máximo</h4><div class="timing-box">📉 95% → 70% → 50% | Sin descanso</div><h4>📋 Estructura</h4><ol><li>3-4 reps @ 90-95%</li><li>4-6 reps @ 70% explosivo</li><li>8-10 reps @ 50% velocidad</li></ol>',back:'<h4>🔬 Principio Henneman</h4><p>Unidades motoras alto umbral activas con cargas reducidas.</p><h4>📊 Aplicación</h4><ul><li>2-3 drop sets/sesión</li><li>Solo ejercicios principales</li></ul><div class="warning-box">⏱️ <2 min por drop set</div>'},
+{id:'A-03',category:'amarillo',difficulty:'Avanzada',title:'PAP (Potenciación)',front:'<h4>🔥 Contraste Potencia</h4><div class="timing-box">⏱️ Ventana: 3-7 min post-pesado</div><h4>📋 Ejemplo</h4><p>Sentadilla 1×3 @ 90% → 4min → Jump squat 3×3</p><div class="evidence-badge">⭐ +5-12% altura salto</div>',back:'<h4>📋 Protocolos PAP</h4><p><strong>1.</strong> Sent 1×3 @ 90% → 4min → 3×3 saltos</p><p><strong>2.</strong> Press 1×2 @ 92% → 5min → 3×5 push-up</p><p><strong>3.</strong> PM 1×1 @ 95% → 6min → 2-3 sprints</p><div class="warning-box">⚠️ Solo avanzados (>2 años)</div>'},
+{id:'A-04',category:'amarillo',difficulty:'Intermedia',title:'Entrenamiento RFD',front:'<h4>⚡ Rate of Force Development</h4><div class="timing-box">🎯 Ventana: 0-100ms</div><h4>📊 Importancia</h4><ul><li>Sprints: 95%</li><li>Saltos: 90%</li><li>Lanzamientos: 75%</li></ul>',back:'<h4>📋 Métodos</h4><p><strong>1.</strong> Press pausa 3×3 @ 60-70%</p><p><strong>2.</strong> Iso-Balístico: Sent iso → salto</p><p><strong>3.</strong> Balísticos @ 20-40%, >2.0 m/s</p><div class="warning-box">⚠️ Velocidad > Carga</div>'},
+{id:'A-05',category:'amarillo',difficulty:'Avanzada',title:'Ballistic Training',front:'<h4>🚀 Entrenamiento Balístico</h4><div class="timing-box">📊 20-40% 1RM | ⏱️ <0.8s concéntrico</div><h4>📋 Ejercicios</h4><ul><li>Jump squat: 5×3 @ 20-30%</li><li>Bench throw: 5×3 @ 30-40%</li><li>Med ball: 3×6</li></ul>',back:'<h4>🔬 Ventaja</h4><p>Sin desaceleración = 100% esfuerzo = mayor RFD</p><h4>📊 Frecuencia</h4><ul><li>2-3×/semana</li><li>Mín 48h descanso</li></ul><div class="warning-box">⚠️ Requiere equipamiento seguro</div>'},
+{id:'A-06',category:'amarillo',difficulty:'Intermedia',title:'Pliometría Progresiva',front:'<h4>🦘 CEA Progresivo</h4><div class="timeline"><div class="timeline-item"><strong>F1:</strong> Pogo + skips (4-6 sem)</div><div class="timeline-item"><strong>F2:</strong> Box + bounds (4-6 sem)</div><div class="timeline-item"><strong>F3:</strong> Depth + hurdles (6-8 sem)</div></div>',back:'<h4>📋 Volumen</h4><p><strong>F1:</strong> Pogo 3×20, A-skips 3×20m</p><p><strong>F2:</strong> Box 4×5, Bounds 3×5</p><p><strong>F3:</strong> Depth 3×3, Hurdles 3 series</p><div class="warning-box">⚠️ No avanzar si dolor</div><div class="evidence-badge">📊 80-120 contactos/sesión</div>'},
+{id:'A-07',category:'amarillo',difficulty:'Avanzada',title:'Contraste de Cargas',front:'<h4>⚖️ Pesado-Ligero</h4><div class="timing-box">⏱️ 4-6 min entre cambios</div><h4>📋 Ejemplo</h4><p>Sent 3 @ 88% → 5min → Jump 5 @ 30% → 4min</p><p>3-4 ciclos</p>',back:'<h4>📋 Protocolos</h4><p><strong>1.</strong> Sent 3 @ 88% → Jump 5 @ 30%</p><p><strong>2.</strong> PM 2 @ 90% → Broad 3 reps</p><p><strong>3.</strong> Press 3 @ 85% → Med ball 6</p><div class="warning-box">⚠️ Sesión: 60-75 min</div>'},
+{id:'A-08',category:'amarillo',difficulty:'Avanzada',title:'Método Complejo',front:'<h4>🔗 Fuerza + Potencia</h4><div class="timing-box">⏱️ 3-4 min descanso</div><h4>📋 Ejemplo</h4><p>Sent 3-5 @ 85% → 3min → Salto 3 → 4min</p><p>3-4 complejos</p>',back:'<h4>📋 Complejos</h4><p><strong>1.</strong> Sent 3-5 @ 85% → Salto × 3</p><p><strong>2.</strong> RDL 5 @ 80% → Broad × 3</p><p><strong>3.</strong> Press 4 @ 83% → Push-up × 5</p><div class="warning-box">⚠️ Técnica perfecta obligatoria</div>'},
+{id:'A-09',category:'amarillo',difficulty:'Intermedia',title:'Speed-Strength',front:'<h4>🏃 Fuerza-Velocidad</h4><div class="timing-box">📊 30-60% 1RM | ⚡ >1.0 m/s</div><h4>📋 Dynamic Effort</h4><ul><li>8-10 × 2-3 reps</li><li>50-60% 1RM</li><li>Descanso: 60-90s</li></ul>',back:'<h4>📊 Cargas</h4><ul><li>Sentadilla: 55-65%</li><li>Press: 50-60%</li><li>PM: 60-70%</li></ul><h4>📋 Sesión</h4><p>A: DE 8-10×2-3</p><p>B: Unilateral @ 70% 3×6</p><p>C: Plio 3×5</p>'},
+{id:'A-10',category:'amarillo',difficulty:'Avanzada',title:'VBT con Encoder',front:'<h4>📊 Velocity-Based Training</h4><h4>📊 Zonas</h4><ul><li><strong>>1.0:</strong> Velocidad máx</li><li><strong>0.75-1.0:</strong> Speed-strength</li><li><strong>0.5-0.75:</strong> Fuerza máx</li><li><strong><0.5:</strong> Submáxima</li></ul>',back:'<h4>📋 Protocolo</h4><ol><li>Baseline @ 20% 1RM</li><li>Monitorizar cada rep</li><li>Detener si -10% velocidad</li></ol><h4>📊 Métricas</h4><ul><li>Peak velocity</li><li>MPV</li><li>Loss %</li></ul><div class="evidence-badge">💡 Regla 20%: Detener al -20%</div>'},
+{id:'V-01',category:'purpura',difficulty:'Básica',title:'Sistema ATP-PCr',front:'<h4>🔥 Vía Aláctica</h4><div class="timing-box">⏱️ 0-10s | ⚡ Potencia MÁXIMA</div><h4>📋 Características</h4><ul><li>Sin oxígeno</li><li>Sin lactato</li><li>Recuperación: 2-5 min</li></ul>',back:'<h4>📋 Entrenamiento</h4><ul><li>Sprints 10-30m</li><li>Saltos máximos</li><li>Levantamientos 1-3 RM</li></ul><h4>📊 Protocolo</h4><ul><li>Duración: <10s</li><li>Descanso: 2-5 min</li><li>Series: 4-8</li></ul><div class="warning-box">⚠️ Recuperación COMPLETA</div>'},
+{id:'V-02',category:'purpura',difficulty:'Intermedia',title:'Glucólisis Anaeróbica',front:'<h4>🔥 Vía Láctica</h4><div class="timing-box">⏱️ 10s-2min | 🧪 Lactato</div><h4>📋 Características</h4><ul><li>Sin oxígeno</li><li>Produce lactato</li><li>"Quemazón"</li></ul>',back:'<h4>📋 Entrenamiento</h4><ul><li>Intervalos 200-400m</li><li>Series 30-90s intensos</li><li>Circuitos metabólicos</li></ul><h4>📊 Protocolo</h4><ul><li>30-90 segundos</li><li>Ratio 1:2 a 1:3</li><li>4-8 series</li></ul>'},
+{id:'V-03',category:'purpura',difficulty:'Intermedia',title:'Sistema Oxidativo',front:'<h4>🔥 Vía Aeróbica</h4><div class="timing-box">⏱️ >2min | 📈 Alta eficiencia</div><h4>📋 Características</h4><ul><li>Requiere oxígeno</li><li>Sin fatiga aguda</li><li>Sostenible</li></ul>',back:'<h4>📋 Entrenamiento</h4><ul><li>Carrera 20-60min</li><li>Ciclismo Z2</li><li>Natación técnica</li></ul><h4>📊 Zonas FC</h4><ul><li>Z1: 50-60% (recuperación)</li><li>Z2: 60-70% (base)</li><li>Z3: 70-80% (tempo)</li></ul>'},
+{id:'V-04',category:'purpura',difficulty:'Avanzada',title:'HIIT Tabata',front:'<h4>🔥 Tabata Clásico</h4><div class="timing-box">⏱️ 20s:10s × 8 = 4 min</div><h4>📋 Protocolo</h4><ul><li>Intensidad: 170% VO2max</li><li>8 rondas</li><li>4 minutos total</li></ul>',back:'<h4>📋 Ejercicios</h4><ul><li>Sprints bici</li><li>Burpees</li><li>Thrusters</li><li>Rowing</li></ul><div class="warning-box">⚠️ Máx 2-3×/semana</div><div class="evidence-badge">⭐ +28% cap. anaeróbica</div>'},
+{id:'V-05',category:'purpura',difficulty:'Intermedia',title:'Intervalos VO2max',front:'<h4>🔥 Desarrollo VO2max</h4><div class="timing-box">⏱️ 3-5 min : 2-3 min</div><h4>📋 Protocolo</h4><ul><li>Intensidad: 90-95% FCmax</li><li>4-6 repeticiones</li><li>Recuperación activa</li></ul>',back:'<h4>📊 Ejemplo</h4><ol><li>Calentamiento 10 min</li><li>4× (4min @ 90% + 3min @ 60%)</li><li>Enfriamiento 10 min</li></ol><h4>🎯 Progresión</h4><ul><li>S1-2: 4 × 3min</li><li>S3-4: 5 × 4min</li><li>S5-6: 6 × 4min</li></ul>'},
+{id:'V-06',category:'purpura',difficulty:'Básica',title:'Recuperación Metabólica',front:'<h4>🔥 Protocolos Recuperación</h4><div class="timing-box">⏱️ Post-entreno o día siguiente</div><h4>📋 Métodos</h4><ul><li>Cardio Z1 20-30 min</li><li>Foam rolling</li><li>Estiramientos dinámicos</li></ul>',back:'<h4>📋 Timing</h4><p><strong>Inmediato:</strong> 10-15 min Z1</p><p><strong>Día siguiente:</strong> 20-30 min + movilidad</p><h4>💡 Tips</h4><ul><li>Hidratación</li><li>Sueño 7-9h</li><li>Nutrición post</li></ul>'},
+{id:'V-07',category:'purpura',difficulty:'Intermedia',title:'Circuit Training',front:'<h4>🔥 Circuitos</h4><div class="timing-box">🔢 6-10 ejercicios | ⏱️ 30-60s</div><h4>📋 Estructura</h4><ul><li>Alternar upper/lower</li><li>30-60s por estación</li><li>2-4 rondas</li></ul>',back:'<h4>💡 Ejemplo</h4><ol><li>Squat jumps 30s</li><li>Push-ups 30s</li><li>Lunges 30s</li><li>Rows 30s</li><li>Burpees 30s</li><li>Plank 30s</li></ol><p>60-90s entre rondas</p>'},
+{id:'V-08',category:'purpura',difficulty:'Avanzada',title:'Entrenamiento Concurrente',front:'<h4>🔥 Fuerza + Resistencia</h4><div class="timing-box">⏱️ Separar mín 6h</div><h4>📋 Estrategias</h4><ul><li>Fuerza AM / Cardio PM</li><li>Días alternos</li><li>Bloques</li></ul>',back:'<h4>📊 Distribución</h4><ul><li>Lun: Fuerza</li><li>Mar: HIIT</li><li>Mié: Fuerza</li><li>Jue: Cardio Z2</li><li>Vie: Fuerza</li></ul><div class="warning-box">⚠️ Cardio antes puede afectar fuerza</div>'},
+{id:'V-09',category:'purpura',difficulty:'Intermedia',title:'Umbral Lactato',front:'<h4>🔥 Entrenamiento Umbral</h4><div class="timing-box">📈 80-90% FCmax | "Comfortably hard"</div><h4>📋 Métodos</h4><ul><li>Tempo 20-40 min</li><li>Cruise intervals</li><li>Progresiones</li></ul>',back:'<h4>📋 Tipos</h4><p><strong>Tempo:</strong> 20-40 min @ umbral</p><p><strong>Cruise:</strong> 4-6 × 5min, 1min rec</p><p><strong>Progresión:</strong> Z2 → umbral</p><h4>💡 Sensación</h4><p>"Frases cortas, no conversación"</p>'},
+{id:'V-10',category:'purpura',difficulty:'Avanzada',title:'Periodización Metabólica',front:'<h4>🔥 Por Fase SMT</h4><div class="timing-box">📊 Adaptar énfasis por fase</div>',back:'<h4>📊 Énfasis</h4><p><strong>F1-2:</strong> Base aeróbica 70% + Láctica 30%</p><p><strong>F3:</strong> Potencia 50% + VO2max 50%</p><p><strong>F4:</strong> Mantenimiento + Especificidad</p><div class="warning-box">⚠️ No todo simultáneo</div>'},
+{id:'E-01',category:'naranja',difficulty:'Intermedia',title:'Lesión Aguda',front:'<h4>🚨 Primeras 48-72h</h4><div class="warning-box">POLICE: Protection, Optimal Loading, Ice, Compression, Elevation</div><h4>📋 Acciones</h4><ul><li>Proteger área</li><li>Carga óptima (no reposo total)</li><li>Hielo 15-20 min c/2-3h</li><li>Compresión</li><li>Elevación</li></ul>',back:'<h4>🚨 Consulta URGENTE</h4><ul><li>❌ Deformidad visible</li><li>❌ No puede cargar peso</li><li>❌ Dolor severo constante</li><li>❌ Inflamación masiva</li><li>❌ Entumecimiento</li></ul><div class="warning-box">⚠️ Ante duda, SIEMPRE consultar</div>'},
+{id:'E-02',category:'naranja',difficulty:'Intermedia',title:'Fatiga Aguda',front:'<h4>🚨 Overreaching</h4><h4>⚠️ Señales</h4><ul><li>Rendimiento ↓ >10%</li><li>Fatiga >3 días</li><li>Sueño alterado</li><li>Irritabilidad</li><li>Pérdida motivación</li></ul>',back:'<h4>📋 Protocolo</h4><ol><li>Reducir volumen 50% × 3-5 días</li><li>Priorizar sueño 8-9h</li><li>Aumentar calorías +10-15%</li><li>Eliminar HIIT</li><li>Relajación</li></ol><h4>🎯 Retorno</h4><p>Gradual cuando síntomas resuelvan</p>'},
+{id:'E-03',category:'naranja',difficulty:'Avanzada',title:'Adaptación Calor',front:'<h4>🚨 Heat Acclimation</h4><div class="timing-box">📅 10-14 días | 🌡️ Progresivo</div><h4>📋 Protocolo</h4><ul><li>D1-3: 30min @ 60%</li><li>D4-7: 45min @ 70%</li><li>D8-14: 60min normal</li></ul>',back:'<h4>💧 Hidratación</h4><ul><li>Pre: 500ml 2h antes</li><li>Durante: 200-300ml c/15min</li><li>Post: 150% peso perdido</li></ul><h4>⚠️ GOLPE CALOR</h4><ul><li>Confusión</li><li>Piel seca caliente</li><li>Náuseas</li></ul><div class="warning-box">🚨 Enfriar + llamar emergencias</div>'},
+{id:'E-04',category:'naranja',difficulty:'Avanzada',title:'Manejo Calambres',front:'<h4>🚨 Calambres</h4><h4>🔬 Causas</h4><ul><li>Deshidratación</li><li>Déficit electrolitos</li><li>Fatiga neuromuscular</li><li>Carga excesiva</li></ul>',back:'<h4>📋 Tratamiento</h4><ol><li>Estiramiento suave</li><li>Presión directa</li><li>Hidratación + electrolitos</li><li>Masaje suave</li></ol><h4>🛡️ Prevención</h4><ul><li>Hidratación adecuada</li><li>Sodio 300-600mg/h</li><li>Magnesio 400mg/día</li></ul>'},
+{id:'E-05',category:'naranja',difficulty:'Avanzada',title:'Return to Play',front:'<h4>🚨 Retorno Post-Lesión</h4><div class="timing-box">📋 Proceso gradual basado en criterios</div><h4>📊 Fases</h4><ol><li>Control dolor/inflamación</li><li>Restaurar ROM</li><li>Recuperar fuerza</li><li>Entreno específico</li><li>Return to sport</li></ol>',back:'<h4>📊 Criterios</h4><ul><li>✅ Dolor <2/10</li><li>✅ ROM >90%</li><li>✅ Fuerza >85%</li><li>✅ Tests funcionales</li><li>✅ Confianza</li></ul><h4>⚠️ Red Flags</h4><ul><li>Dolor aumenta</li><li>Inflamación recurrente</li><li>Inestabilidad</li></ul><div class="warning-box">🚨 Riesgo re-lesión 2-3× si prematuro</div>'}
+];
+let currentFilter = 'all';
+const motivationalMessages = ["💪 Cada tarjeta es una inversión en tu futuro","🎯 La consistencia supera al talento","⚡ Un entrenamiento más cerca de ser mejor","🏆 Los mejores resultados requieren los mejores protocolos","🔥 Tu dedicación define tu rendimiento","🌟 El conocimiento es tu ventaja competitiva"];
+function renderCards() {
+    const grid = document.getElementById('cardGrid');
+    grid.innerHTML = '';
+    const filtered = currentFilter === 'all' ? cards : cards.filter(c => c.category === currentFilter);
+    document.getElementById('cardCount').textContent = filtered.length;
+    filtered.forEach((card, i) => {
+        const diffClass = card.difficulty.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const container = document.createElement('div');
+        container.className = 'card-container';
+        container.style.animation = 'fadeIn 0.6s ease ' + (i * 0.05) + 's both';
+        container.innerHTML = '<div class="card" onclick="this.classList.toggle(\'flipped\')"><div class="card-face card-front"><div class="card-topbar '+card.category+'"></div><div class="card-header"><div><div class="card-id '+card.category+'">'+card.id+'</div><div class="card-category">'+categoryNames[card.category]+'</div></div><div class="card-badges"><div class="difficulty-badge '+diffClass+'">'+card.difficulty+'</div><div class="verified-badge">✓ VALIDADO</div></div></div><div class="card-title-section"><h2 class="card-title">'+card.title+'</h2></div><div class="card-visual '+card.category+'"><span class="visual-icon">'+categoryIcons[card.category]+'</span></div><div class="card-content">'+card.front+'</div><div class="card-footer"><div class="author-info">Creado por <strong>Claudio Abarca Vargas</strong></div><div class="flip-hint">👆 TAP PARA VOLTEAR</div></div></div><div class="card-face card-back"><div class="card-topbar '+card.category+'"></div><div class="back-header"><div class="card-id '+card.category+'">'+card.id+'</div><div class="back-label">⟲ REVERSO</div></div><div class="card-title-section"><h2 class="card-title">'+card.title+'</h2></div><div class="card-content">'+card.back+'</div><div class="card-footer"><div class="author-info">Creado por <strong>Claudio Abarca Vargas</strong></div><div class="flip-hint">👆 TAP PARA VOLVER</div></div></div></div>';
+        grid.appendChild(container);
+    });
+    showMotivationalMessage();
+}
+function filterCards(category) {
+    currentFilter = category;
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderCards();
+}
+function showMotivationalMessage() {
+    const tooltip = document.getElementById('motivationalTooltip');
+    tooltip.textContent = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+    tooltip.classList.add('show');
+    setTimeout(() => tooltip.classList.remove('show'), 5000);
+}
+renderCards();
+setInterval(showMotivationalMessage, 30000);
+    </script>
+</body>
+</html>
