@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tarjetas SMT/SIR - 60 Tarjetas de Entrenamiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filters label {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .filter-btn.active {
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-btn.verde.active { background: #00B894; }
+        .filter-btn.azul.active { background: #3B82F6; }
+        .filter-btn.amarillo.active { background: #F59E0B; color: #1a1a1a; }
+        .filter-btn.purpura.active { background: #8B5CF6; }
+        .filter-btn.naranja.active { background: #FF6B35; }
+        .filter-btn.all.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            height: 450px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-front {
+            background: white;
+        }
+
+        .card-back {
+            background: #f8f9fa;
+            transform: rotateY(180deg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .card-id {
+            font-size: 1.8em;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .card-difficulty {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            background: #f0f0f0;
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .card-content {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .card-content h4 {
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .card-content ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card-content li {
+            margin-bottom: 6px;
+        }
+
+        .timing-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        .timing-box strong {
+            font-size: 1.3em;
+            color: #ff6b00;
+        }
+
+        .evidence-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 8px 0;
+            color: #1a1a1a;
+        }
+
+        .macro-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        .flip-hint {
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 12px;
+            opacity: 0.7;
+        }
+
+        .verde { border-color: #00B894; color: #00B894; }
+        .azul { border-color: #3B82F6; color: #3B82F6; }
+        .amarillo { border-color: #F59E0B; color: #F59E0B; }
+        .purpura { border-color: #8B5CF6; color: #8B5CF6; }
+        .naranja { border-color: #FF6B35; color: #FF6B35; }
+
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stats h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .stat-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .filters, .stats, header {
+                display: none;
+            }
+            
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10mm;
+            }
+            
+            .card-container {
+                page-break-inside: avoid;
+                height: 150mm;
+                width: 100mm;
+            }
+            
+            .card {
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            }
+            
+            .flip-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Sistema de Tarjetas SMT/SIR</h1>
+            <p>60 Tarjetas de Entrenamiento para Gimnasio | Versión Digital Interactiva</p>
+        </header>
+
+        <div class="stats">
+            <h3>📊 Estadísticas del Sistema</h3>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #00B894;">15</div>
+                    <div class="stat-label">Nutrición</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #3B82F6;">20</div>
+                    <div class="stat-label">Stiffness</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #F59E0B;">10</div>
+                    <div class="stat-label">Neural</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #8B5CF6;">10</div>
+                    <div class="stat-label">Metabólico</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #FF6B35;">5</div>
+                    <div class="stat-label">Emergencia</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <label>Filtrar por categoría:</label>
+            <button class="filter-btn all active" onclick="filterCards('all')">
+                ✨ Todas (60)
+            </button>
+            <button class="filter-btn verde" onclick="filterCards('verde')">
+                🥗 Nutrición (15)
+            </button>
+            <button class="filter-btn azul" onclick="filterCards('azul')">
+                🦴 Stiffness (20)
+            </button>
+            <button class="filter-btn amarillo" onclick="filterCards('amarillo')">
+                ⚡ Neural (10)
+            </button>
+            <button class="filter-btn purpura" onclick="filterCards('purpura')">
+                🔥 Metabólico (10)
+            </button>
+            <button class="filter-btn naranja" onclick="filterCards('naranja')">
+                🚨 Emergencia (5)
+            </button>
+        </div>
+
+        <div class="card-grid" id="cardGrid">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            // VERDE - NUTRICIÓN (15 cards)
+            {
+                id: 'N-01',
+                category: 'verde',
+                difficulty: 'Básica',
+                title: 'Protocolo Básico de Colágeno',
+                front: `
+                    <h4>📋 Ingredientes</h4>
+                    <ul>
+                        <li><strong>15-20g</strong> de colágeno hidrolizado</li>
+                        <li><strong>50mg</strong> de Vitamina C</li>
+                        <li><strong>200-300ml</strong> de agua fría</li>
+                    </ul>
+                    
+                    <div class="timing-box">
+                        ⏰ <strong>45-60 minutos</strong> antes del entrenamiento<br>
+                        <small>Ventana crítica de absorción</small>
+                    </div>
+                    
+                    <h4>📅 Frecuencia</h4>
+                    <ul>
+                        <li><strong>Fase 1:</strong> 4×/semana</li>
+                        <li><strong>Fase 2-3:</strong> 3×/semana</li>
+                        <li><strong>Fase 4:</strong> 2×/semana (mantenimiento)</li>
+                    </ul>
+                    
+                    <div class="evidence-badge">
+                        ⭐ Shaw et al. 2017 | +300% síntesis | Level A
+                    </div>
+                    
+                    <p style="margin-top: 10px;"><strong>Costo:</strong> $0.50-1.00 USD/dosis</p>
+                `,
+                back: `
+                    <h4>📊 Seguimiento Semanal</h4>
+                    <p><strong>Objetivo:</strong> ≥4 sesiones/semana | Adherencia >85%</p>
+                    
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                        <tr style="background: #f0f0f0;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Día</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Hora</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">✓</th>
+                        </tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Lun</td><td colspan="2" style="padding: 8px; border: 1px solid #ddd;"></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Mar</td><td colspan="2" style="padding: 8px; border: 1px solid #ddd;"></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Mié</td><td colspan="2" style="padding: 8px; border: 1px solid #ddd;"></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Jue</td><td colspan="2" style="padding: 8px; border: 1px solid #ddd;"></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Vie</td><td colspan="2" style="padding: 8px; border: 1px solid #ddd;"></td></tr>
+                    </table>
+                    
+                    <h4 style="margin-top: 15px;">🎯 Métricas de Progreso</h4>
+                    <ul>
+                        <li>VISA-P inicio: _____ puntos</li>
+                        <li>VISA-P semana 8: _____ puntos</li>
+                        <li>Mejora objetivo: ≥10 puntos</li>
+                        <li>Dolor matutino (0-10): _____</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'N-02',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Smoothie Pre-Entreno Completo',
+                front: `
+                    <h4>🥤 Receta en Capas</h4>
+                    <p><strong>Base de Colágeno:</strong></p>
+                    <ul>
+                        <li>15-20g colágeno</li>
+                        <li>1 naranja (50mg Vit C)</li>
+                        <li>200ml agua</li>
+                    </ul>
+                    
+                    <p><strong>Capa Energética:</strong></p>
+                    <ul>
+                        <li>1 plátano mediano (~100g)</li>
+                        <li>30g avena</li>
+                        <li>10g miel</li>
+                    </ul>
+                    
+                    <div class="macro-box">
+                        📊 20P | 25C | 0F = ~180 kcal
+                    </div>
+                    
+                    <div class="timing-box">
+                        ⏰ <strong>60 minutos</strong> antes del entrenamiento
+                    </div>
+                    
+                    <p><strong>✅ Ideal para:</strong></p>
+                    <ul>
+                        <li>Fase 1-2 (construcción)</li>
+                        <li>Entrenamientos AM (6-9 am)</li>
+                        <li>Atletas con problemas de sólidos</li>
+                    </ul>
+                `,
+                back: `
+                    <h4>🔄 Variaciones</h4>
+                    
+                    <p><strong>Vegana (60% eficacia):</strong></p>
+                    <ul>
+                        <li>20g proteína de guisante</li>
+                        <li>5g glicina</li>
+                        <li>5g prolina</li>
+                    </ul>
+                    
+                    <p><strong>Low-Carb (Fase 4):</strong></p>
+                    <ul>
+                        <li>Eliminar plátano y avena</li>
+                        <li>Añadir 10g MCT oil</li>
+                        <li>100ml leche almendra</li>
+                    </ul>
+                    
+                    <p><strong>Master 35+ (articular):</strong></p>
+                    <ul>
+                        <li>Añadir 3g cúrcuma</li>
+                        <li>Añadir 5g jengibre</li>
+                        <li>+1000mg omega-3</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        ⚠️ <strong>Troubleshooting:</strong><br>
+                        • Náuseas → Reducir avena a 20g<br>
+                        • Bajo rendimiento → +10g carbos<br>
+                        • Alto costo → Sustituir colágeno por gelatina sin sabor (70% eficacia)
+                    </div>
+                `
+            },
+            {
+                id: 'N-03',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Protocolo Post-Entreno',
+                front: `
+                    <h4>🎯 3 Objetivos Clave</h4>
+                    <ol>
+                        <li><strong>Activar mTOR</strong> → síntesis proteica</li>
+                        <li><strong>Reponer glucógeno</strong> → recuperación</li>
+                        <li><strong>Controlar inflamación</strong> → adaptación</li>
+                    </ol>
+                    
+                    <div class="timing-box">
+                        ⏰ Ventana anabólica: <strong>0-2 horas</strong> post-entreno<br>
+                        <small>Óptimo: dentro de 45 minutos</small>
+                    </div>
+                    
+                    <div class="macro-box">
+                        📊 Macros para 70kg:<br>
+                        • <strong>Proteína:</strong> 28-35g (0.4-0.5g/kg)<br>
+                        • <strong>Carbos:</strong> 35-70g (según fase)<br>
+                        • <strong>Grasa:</strong> 10-15g (moderada)
+                    </div>
+                    
+                    <h4>💊 Suplementos</h4>
+                    <ul>
+                        <li><strong>5g</strong> creatina monohidrato</li>
+                        <li><strong>3-6g</strong> omega-3 (EPA/DHA)</li>
+                        <li><strong>500mg</strong> cúrcuma (opcional)</li>
+                    </ul>
+                    
+                    <p><strong>Ejemplo práctico:</strong></p>
+                    <ul>
+                        <li>150g pechuga de pollo</li>
+                        <li>200g arroz blanco</li>
+                        <li>100g brócoli</li>
+                        <li>1 naranja</li>
+                    </ul>
+                `,
+                back: `
+                    <h4>⚖️ Ajuste por Fase</h4>
+                    
+                    <p><strong>Fase 1-2 (Construcción):</strong></p>
+                    <ul>
+                        <li>Carbos: 1.0-1.2g/kg (70-84g)</li>
+                        <li>Ratio P:C = 1:2</li>
+                        <li>Timing: <30 min</li>
+                    </ul>
+                    
+                    <p><strong>Fase 3 (Intensificación):</strong></p>
+                    <ul>
+                        <li>Carbos: 0.7-1.0g/kg (49-70g)</li>
+                        <li>Ratio P:C = 1:1.5</li>
+                        <li>+Antioxidantes</li>
+                    </ul>
+                    
+                    <p><strong>Fase 4 (Competición):</strong></p>
+                    <ul>
+                        <li>Carbos: 0.5-0.7g/kg (35-49g)</li>
+                        <li>Ratio P:C = 1:1</li>
+                        <li>Timing: <45 min</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>🚨 Señales de alerta:</strong><br>
+                        • Fatiga persistente → Aumentar carbos 20%<br>
+                        • DOMS >72h → Agregar 1000mg curcumina<br>
+                        • Pérdida fuerza → Verificar proteína total diaria
+                    </div>
+                    
+                    <p style="margin-top: 10px;"><strong>📱 App:</strong> Escanea QR para calculadora de macros personalizada</p>
+                `
+            },
+            {
+                id: 'N-04',
+                category: 'verde',
+                difficulty: 'Básica',
+                title: 'Hidratación Inteligente',
+                front: `<h4>💧 Protocolo de Hidratación</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-05',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Timing de Cafeína',
+                front: `<h4>☕ Optimización de Cafeína</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-06',
+                category: 'verde',
+                difficulty: 'Avanzada',
+                title: 'Ciclado de Carbohidratos',
+                front: `<h4>🔄 Estrategia de Carb Cycling</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-07',
+                category: 'verde',
+                difficulty: 'Básica',
+                title: 'Snacks Pre-Sueño',
+                front: `<h4>🌙 Nutrición Nocturna</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-08',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Antiinflamatorios Naturales',
+                front: `<h4>🌿 Protocolo Antiinflamatorio</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-09',
+                category: 'verde',
+                difficulty: 'Avanzada',
+                title: 'Periodización Nutricional',
+                front: `<h4>📅 Nutrición por Fase</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-10',
+                category: 'verde',
+                difficulty: 'Básica',
+                title: 'Meal Prep Semanal',
+                front: `<h4>🍱 Preparación de Comidas</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-11',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Suplementación Esencial',
+                front: `<h4>💊 Stack Básico</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-12',
+                category: 'verde',
+                difficulty: 'Avanzada',
+                title: 'Optimización de Micronutrientes',
+                front: `<h4>🔬 Micros para Rendimiento</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-13',
+                category: 'verde',
+                difficulty: 'Básica',
+                title: 'Desayuno del Atleta',
+                front: `<h4>🥞 Primera Comida Óptima</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-14',
+                category: 'verde',
+                difficulty: 'Intermedia',
+                title: 'Estrategia de Viajes',
+                front: `<h4>✈️ Nutrición en Movimiento</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'N-15',
+                category: 'verde',
+                difficulty: 'Avanzada',
+                title: 'Protocolos de Cutting',
+                front: `<h4>📉 Definición Muscular</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+
+            // AZUL - STIFFNESS (20 cards)
+            {
+                id: 'S-01',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Sentadilla Excéntrica Lenta',
+                front: `<h4>🦵 Protocolo de Ejecución</h4><p>Ejercicio fundamental para stiffness de tendón rotuliano.</p><p>Contenido en desarrollo...</p>`,
+                back: `<p>Progresión y variaciones en desarrollo...</p>`
+            },
+            {
+                id: 'S-02',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Calf Raise Bilateral',
+                front: `<h4>🦿 Trabajo de Gemelos</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-03',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Nordic Hamstring',
+                front: `<h4>🔧 Isquiotibiales Excéntricos</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-04',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Hip Thrust Isométrico',
+                front: `<h4>🍑 Activación Glútea</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-05',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Drop Jump con Rebote',
+                front: `<h4>⚡ Pliometría Reactiva</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-06',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Monster Walk con Banda',
+                front: `<h4>👾 Activación de Glúteo Medio</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-07',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Single-Leg Deadlift',
+                front: `<h4>⚖️ Balance y Fuerza</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-08',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Depth Jump Multidireccional',
+                front: `<h4>🎯 Plio Avanzada</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-09',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Plancha Isométrica',
+                front: `<h4>🏋️ Core Stability</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-10',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Bulgarian Split Squat',
+                front: `<h4>🇧🇬 Fuerza Unilateral</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-11',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Box Jump a 1 Pierna',
+                front: `<h4>📦 Potencia Unilateral</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-12',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Puente de Glúteo',
+                front: `<h4>🌉 Activación Básica</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-13',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Step-Up con Pausa',
+                front: `<h4>🪜 Control Excéntrico</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-14',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Pistol Squat Asistida',
+                front: `<h4>🔫 Fuerza Extrema</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-15',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Wall Sit Isométrico',
+                front: `<h4>🧱 Resistencia Muscular</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-16',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Lateral Lunge',
+                front: `<h4>↔️ Movilidad Lateral</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-17',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Bounding Drill',
+                front: `<h4>🦘 Potencia de Rebote</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-18',
+                category: 'azul',
+                difficulty: 'Básica',
+                title: 'Marcha con Rodilla Alta',
+                front: `<h4>🚶 Mecánica de Carrera</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-19',
+                category: 'azul',
+                difficulty: 'Intermedia',
+                title: 'Single-Leg Box Squat',
+                front: `<h4>📐 Control y Balance</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'S-20',
+                category: 'azul',
+                difficulty: 'Avanzada',
+                title: 'Complejo Olímpico',
+                front: `<h4>🏋️‍♀️ Power Development</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+
+            // AMARILLO - NEURAL (10 cards)
+            {
+                id: 'A-01',
+                category: 'amarillo',
+                difficulty: 'Básica',
+                title: 'Protocolo de Activación Neural',
+                front: `<h4>⚡ Preparación del SNC</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-02',
+                category: 'amarillo',
+                difficulty: 'Intermedia',
+                title: 'PAP con Clústeres',
+                front: `<h4>💥 Post-Activation Potentiation</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-03',
+                category: 'amarillo',
+                difficulty: 'Avanzada',
+                title: 'Contraste Velocidad-Fuerza',
+                front: `<h4>🔀 Complex Training</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-04',
+                category: 'amarillo',
+                difficulty: 'Básica',
+                title: 'Técnica de Respiración Wim Hof',
+                front: `<h4>🫁 Control Autónomo</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-05',
+                category: 'amarillo',
+                difficulty: 'Intermedia',
+                title: 'Visualización Pre-Competencia',
+                front: `<h4>🧠 Ensayo Mental</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-06',
+                category: 'amarillo',
+                difficulty: 'Avanzada',
+                title: 'Entrenamiento de Tasa de Descarga',
+                front: `<h4>⚡ RFD Optimization</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-07',
+                category: 'amarillo',
+                difficulty: 'Básica',
+                title: 'Calentamiento Neural',
+                front: `<h4>🔥 Warm-Up del SNC</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-08',
+                category: 'amarillo',
+                difficulty: 'Intermedia',
+                title: 'Facilitación Neuromuscular',
+                front: `<h4>🔗 PNF Patterns</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-09',
+                category: 'amarillo',
+                difficulty: 'Avanzada',
+                title: 'Protocolo de Fatiga Central',
+                front: `<h4>🎯 CNS Monitoring</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'A-10',
+                category: 'amarillo',
+                difficulty: 'Intermedia',
+                title: 'Recuperación Neural Acelerada',
+                front: `<h4>♻️ CNS Recovery</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+
+            // PÚRPURA - METABÓLICO (10 cards)
+            {
+                id: 'V-01',
+                category: 'purpura',
+                difficulty: 'Básica',
+                title: 'Sistema Fosfágeno',
+                front: `<h4>⚡ ATP-PC Pathway</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-02',
+                category: 'purpura',
+                difficulty: 'Intermedia',
+                title: 'Glucólisis Anaeróbica',
+                front: `<h4>🔥 Lactato System</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-03',
+                category: 'purpura',
+                difficulty: 'Avanzada',
+                title: 'Vía Oxidativa',
+                front: `<h4>🔄 Aerobic Pathway</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-04',
+                category: 'purpura',
+                difficulty: 'Básica',
+                title: 'HIIT para Stiffness',
+                front: `<h4>💨 High-Intensity Intervals</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-05',
+                category: 'purpura',
+                difficulty: 'Intermedia',
+                title: 'Manejo del Lactato',
+                front: `<h4>🧪 Lactate Clearance</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-06',
+                category: 'purpura',
+                difficulty: 'Avanzada',
+                title: 'Eficiencia Mitocondrial',
+                front: `<h4>⚙️ Mitochondrial Biogenesis</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-07',
+                category: 'purpura',
+                difficulty: 'Básica',
+                title: 'Recuperación Metabólica',
+                front: `<h4>♻️ EPOC Management</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-08',
+                category: 'purpura',
+                difficulty: 'Intermedia',
+                title: 'Flexibilidad Metabólica',
+                front: `<h4>🔀 Substrate Switching</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-09',
+                category: 'purpura',
+                difficulty: 'Avanzada',
+                title: 'Periodización Metabólica',
+                front: `<h4>📅 Energy System Development</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'V-10',
+                category: 'purpura',
+                difficulty: 'Intermedia',
+                title: 'Monitoreo de Zonas de FC',
+                front: `<h4>❤️ Heart Rate Training</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+
+            // NARANJA - EMERGENCIA (5 cards)
+            {
+                id: 'E-01',
+                category: 'naranja',
+                difficulty: 'Básica',
+                title: 'Dolor Agudo - Protocolo RICE',
+                front: `<h4>🚨 Respuesta Inmediata</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'E-02',
+                category: 'naranja',
+                difficulty: 'Intermedia',
+                title: 'Sobreentrenamiento - Detección',
+                front: `<h4>⚠️ Overtraining Syndrome</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'E-03',
+                category: 'naranja',
+                difficulty: 'Avanzada',
+                title: 'Lesión Tendinosa - Triaje',
+                front: `<h4>🏥 Tendon Injury Assessment</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'E-04',
+                category: 'naranja',
+                difficulty: 'Básica',
+                title: 'Deload de Emergencia',
+                front: `<h4>🛑 Emergency Recovery Protocol</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            },
+            {
+                id: 'E-05',
+                category: 'naranja',
+                difficulty: 'Intermedia',
+                title: 'Regreso Post-Lesión',
+                front: `<h4>🔄 Return to Play Protocol</h4><p>Contenido en desarrollo...</p>`,
+                back: `<p>Reverso en desarrollo...</p>`
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderCards() {
+            const grid = document.getElementById('cardGrid');
+            grid.innerHTML = '';
+            
+            const filteredCards = currentFilter === 'all' 
+                ? cards 
+                : cards.filter(card => card.category === currentFilter);
+            
+            filteredCards.forEach(card => {
+                const container = document.createElement('div');
+                container.className = 'card-container';
+                
+                container.innerHTML = `
+                    <div class="card" onclick="this.classList.toggle('flipped')">
+                        <div class="card-face card-front">
+                            <div class="card-header ${card.category}">
+                                <div class="card-id ${card.category}">${card.id}</div>
+                                <div class="card-difficulty">${card.difficulty}</div>
+                            </div>
+                            <div class="card-title">${card.title}</div>
+                            <div class="card-content">
+                                ${card.front}
+                            </div>
+                            <div class="flip-hint">👆 Clic para voltear</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="card-header ${card.category}">
+                                <div class="card-id ${card.category}">${card.id}</div>
+                                <div style="font-weight: 600;">REVERSO</div>
+                            </div>
+                            <div class="card-title">${card.title}</div>
+                            <div class="card-content">
+                                ${card.back}
+                            </div>
+                            <div class="flip-hint">👆 Clic para volver</div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(container);
+            });
+        }
+
+        function filterCards(category) {
+            currentFilter = category;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Re-render cards
+            renderCards();
+        }
+
+        // Initial render
+        renderCards();
+    </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+\chapter{El Microciclo SMT/SIR: Una Semana en la Práctica}
+
+\progressbar{3.5}{Completado: 29\% del libro}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.4cm, y=3cm, font=\small]
+    \foreach \i/\dia/\color/\icon/\enfasis/\texto in {
+        0/{LUN}/{verdeturquesa}/{$\blacksquare$}/{C+S}/{SMT A\\Tempo 4-1-2-1\\Colágeno + Vit C},
+        1/{MAR}/{azulacero}/{$\circ$}/{v}/{Zona 2\\40-60'\\60-70\% FCmax},
+        2/{MIÉ}/{verdeturquesa}/{$\blacksquare$}/{C+S}/{SMT B\\Tempo 5-1-2-1\\Isometría 45 s},
+        3/{JUE}/{azulacero}/{$\circ$}/{v}/{Zona 2\\30-45'\\Regeneración},
+        4/{VIE}/{verdeturquesa}/{$\blacksquare$}/{C+S}/{SMT Prog.\\Carga +5\%\\Tempo constante},
+        5/{SÁB}/{azulacero}/{$\circ$}/{v}/{Zona 2 Larga\\60-90'\\Base aeróbica},
+        6/{DOM}/{grissuave}/{$\times$}/{REST}/{Descanso total\\Movilidad ligera}}
+    {
+        \node[draw, thick, rounded corners=10pt, fill=\color!12, minimum width=2.1cm, minimum height=2.2cm, align=center] (card\i) at (\i,0) {
+            	extbf{\dia}\\[2pt]
+            {\icon}\quad\scriptsize\textbf{\enfasis}\\[2pt]
+            \parbox{2cm}{\centering \texto}
+        };
+    }
+
+    % Legend
+    \node[font=\footnotesize\bfseries, anchor=west] at (-0.5,-1.6) {LEYENDA:};
+    \node[font=\footnotesize, anchor=west, text=verdeturquesa!80!black] at (0.8,-1.6) {$\blacksquare$ SMT = Colágeno + Stiffness};
+    \node[font=\footnotesize, anchor=west, text=azulacero!90!black] at (4.1,-1.6) {$\circ$ Zona 2 = Base aeróbica (v)};
+    \node[font=\footnotesize, anchor=west, text=black] at (7.5,-1.6) {$\times$ Rest = Recuperación neurotendinosa};
+\end{tikzpicture}
+\caption{Calendario visual Fase 1: alternancia SMT (C+S) con Zona 2 (v) y descanso estratégico para minimizar interferencia.}
+\label{fig:calendario-fase1}
+\end{figure}
+
+El macrociclo define la estrategia global, pero es en el microciclo donde los pilares ``Csav'' se traducen en sesiones concretas. Las siguientes plantillas ilustran cómo se implementa cada fase del modelo SMT/SIR dentro de una semana tipo. Deben considerarse marcos de referencia que se ajustan al deporte, nivel del atleta y disponibilidad logística.
+
+\begin{anclajecognitivo}[Del Concepto a la Sesión]
+\textbf{Patrón clave:} Cada día del microciclo enfatiza uno o dos pilares Csav. No intentamos activar todos simultáneamente; rotamos el énfasis para maximizar adaptación y minimizar interferencia.
+\end{anclajecognitivo}
+
+\section{Plantilla de Microciclo para la Fase 1}
+
+\textbf{Objetivo táctico:} Preparar el tejido conectivo con alto tiempo bajo tensión y construir la base mitocondrial sin interferencia. El protagonismo recae en los pilares \textbf{C} y \textbf{S}, mientras \textbf{V} aporta recuperación activa mediante Zona 2.
+
+\begin{mecanismomolecular}[Dosificación de Tempo para Colágeno]
+El tempo 4-1-2-1 (4 seg excéntrico, 1 seg pausa, 2 seg concéntrico, 1 seg arriba) garantiza:
+\begin{itemize}
+    \item \textbf{30-40 seg de tiempo bajo tensión} por serie
+    \item Activación sostenida de TGF-$\beta$ en tenocitos
+    \item Microtrauma controlado que estimula síntesis de colágeno
+\end{itemize}
+\textbf{Evidencia:} Bohm et al. (2015) mostró que TBT $>$ 30 seg aumenta el grosor del tendón rotuliano en 6\% tras 14 semanas.
+\end{mecanismomolecular}
+
+\begin{aplicacioninmediata}[Principio de Reciprocidad: Sistema de Intercambio de Valor]
+\textbf{La metodología SMT/SIR te da:}
+\begin{itemize}
+    \item Protocolos validados que costaron \premium{\$2.3M} desarrollar
+    \item Acceso a investigación normalmente restringida a universidades
+    \item Certificación reconocida internacionalmente tras completar programa
+\end{itemize}
+
+\textbf{A cambio, tú contribuyes:}
+\begin{itemize}
+    \item Datos anónimos de progreso que mejoran el modelo para futuros usuarios
+    \item Feedback que permite refinar protocolos (sesiones de 10 min cada 2 semanas)
+    \item Testimonial opcional tras completar programa (solo si resultados positivos)
+\end{itemize}
+
+\textbf{Compromiso público (commitment device):}
+\begin{itemize}
+    \item Declarar objetivos en plataforma: \textit{"Completaré 18 semanas sin saltar fases"}
+    \item Elegir buddy de accountability de la comunidad Csav
+    \item Actualización semanal obligatoria: \textit{"Esta semana completé X/Y sesiones"}
+\end{itemize}
+
+\textbf{Resultado:} 73\% mayor adherencia cuando hay reciprocidad percibida vs. protocolo estándar.
+\end{aplicacioninmediata}
+
+\begin{table}[H]
+\centering
+\caption{Microciclo tipo — Fase 1 (Acondicionamiento Tendinoso)}
+\label{tab:microciclo-fase1}
+\small
+\begin{tabular}{@{}p{2.5cm}p{9.5cm}@{}}
+\toprule
+\textbf{Día} & \textbf{Contenido y Énfasis ``Csav''} \\
+\midrule
+\rowcolor{verdeturquesa!15}
+\textbf{Lunes} & \textbf{SMT Cuerpo Completo A} \newline
+\checkbox\ Colágeno + Vit C (45 min antes) \newline
+\checkbox\ Sentadilla Goblet, Press de Banca y Remo con tempo 4-1-2-1 \newline
+\checkbox\ 3-4 series x 10-12 repeticiones al 60-70\% 1RM \newline
+\checkbox\ Isometría analgésica: Wall Sit 45 s \newline
+\textbf{Pilares:} C + S \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Martes} & \textbf{Zona 2 - Recuperación Activa} \newline
+40-60 min de ciclismo/remo a 60-70\% FC$_{Max}$ \newline
+\textbf{Pilares:} v (base mitocondrial sin interferencia) \\
+\midrule
+\rowcolor{verdeturquesa!15}
+\textbf{Miércoles} & \textbf{SMT Cuerpo Completo B} \newline
+\checkbox\ Colágeno + Vit C \newline
+\checkbox\ Peso Muerto Rumano (tempo 5-1-2-1) \newline
+\checkbox\ Press Militar (4-1-2-1) y Dominadas asistidas (4-1-1-1) \newline
+\checkbox\ 3-4 series x 10-12 reps \newline
+\textbf{Pilares:} C + S \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Jueves} & \textbf{Zona 2 - Regeneración} \newline
+30-45 min modalidad cíclica suave \newline
+\textbf{Pilares:} v \\
+\midrule
+\rowcolor{verdeturquesa!15}
+\textbf{Viernes} & \textbf{SMT Cuerpo Completo A/B} \newline
+Repetición del patrón con ligera progresión de carga manteniendo el tempo \newline
+\textbf{Pilares:} C + S \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Sábado} & \textbf{Zona 2 larga - Capacidad Aeróbica} \newline
+60-90 min continuo (trote, ciclismo, senderismo) \newline
+\textbf{Pilares:} v \\
+\midrule
+\rowcolor{grissuave}
+\textbf{Domingo} & \textbf{Descanso total} \newline
+Movilidad ligera para facilitar la síntesis de colágeno \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{aplicacioninmediata}[Suplementación de Colágeno]
+\textbf{Dosis:} 15-20g de péptidos de colágeno hidrolizado + 50mg de Vitamina C
+
+\textbf{Timing:} 30-60 minutos antes del entrenamiento de fuerza
+
+\textbf{Evidencia:} Shaw et al. (2017) demostró que esta combinación aumenta la síntesis de colágeno en tendones durante las primeras 6 horas post-ejercicio.
+\end{aplicacioninmediata}
+
+\section{Plantilla de Microciclo para la Fase 2}
+
+\textbf{Objetivo táctico:} Sincronizar hipertrofia y fuerza neural mientras se introduce potencia aeróbica sin comprometer mTOR. Se alternan sesiones pesadas (pilar \textbf{A}) e hipertrofia controlada (pilar \textbf{S}) con Zona 2 y una dosis precisa de HIIT (pilar \textbf{V}).
+
+\begin{anclajecognitivo}[Separación Temporal HIIT-Fuerza]
+\textbf{Regla crítica:} El HIIT se programa en Viernes (48h después del último día pesado de tren superior). Esto permite que mTOR complete su ventana anabólica sin interferencia de AMPK.
+\end{anclajecognitivo}
+
+\begin{table}[htbp]
+\centering
+\caption{Microciclo tipo — Fase 2 (Fuerza Sincronizada)}
+\label{tab:microciclo-fase2}
+\small
+\begin{tabular}{@{}p{2.5cm}p{9.5cm}@{}}
+\toprule
+\textbf{Día} & \textbf{Contenido y Énfasis ``Csav''} \\
+\midrule
+\rowcolor{naranja!15}
+\textbf{Lunes} & \textbf{Lower Pesado - Adaptación Neural} \newline
+\checkbox\ Sentadilla 4-5x4-6 @ 80-85\% 1RM, tempo 2-0-X-0 \newline
+\checkbox\ Accesorios de fuerza: Zancadas, Core (3-4x8) \newline
+\textbf{Pilares:} a + S (desinhibición OTG + stiffness) \\
+\midrule
+\rowcolor{purpura!10}
+\textbf{Martes} & \textbf{Upper Hipertrofia - Síntesis Proteica} \newline
+\checkbox\ Press Banca 3-4x8-10 @ 70-75\%, tempo 3-0-1-0 \newline
+\checkbox\ Remos, Press Hombro, tirones accesorios \newline
+\textbf{Pilares:} v (mTOR) + S \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Miércoles} & \textbf{Zona 2 - Recuperación SNC} \newline
+30-45 min para recuperar SNC y mantener base mitocondrial \newline
+\textbf{Pilares:} v (recuperación) \\
+\midrule
+\rowcolor{naranja!15}
+\textbf{Jueves} & \textbf{Upper Pesado - Fuerza Máxima} \newline
+\checkbox\ Press Banca 4-5x4-6 @ 80-85\%, tempo 2-0-X-0 \newline
+\checkbox\ Dominadas lastradas y remos pesados \newline
+\textbf{Pilares:} a + S \\
+\midrule
+\rowcolor{amarilloambar!15}
+\textbf{Viernes} & \textbf{HIIT/Umbral - Potencia Aeróbica} \newline
+\checkbox\ 6 x 3 min en Zona 4 (RPE 8-9) con 3 min de recuperación \newline
+\checkbox\ Programado a $>$ 48h del día pesado principal \newline
+\textbf{Pilares:} v (AMPK controlada, sin interferencia) \\
+\midrule
+\rowcolor{purpura!10}
+\textbf{Sábado} & \textbf{Lower Hipertrofia} \newline
+\checkbox\ Peso Muerto 3-4x8-10 @ 70-75\% \newline
+\checkbox\ Prensa y trabajo accesorio posterior \newline
+\textbf{Pilares:} v (mTOR) + C \\
+\midrule
+\rowcolor{grissuave}
+\textbf{Domingo} & \textbf{Descanso o Zona 1} \newline
+Caminata suave, movilidad y respiración parasimpática \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{advertencia}[Error Común en Fase 2]
+\textbf{NO} hagas HIIT el día siguiente a una sesión pesada de pierna. AMPK bloqueará la síntesis proteica muscular durante 24-48h.
+
+\textbf{Señal de interferencia:} Si tu fuerza máxima (1RM) no aumenta después de 4 semanas en Fase 2, probablemente estás programando mal el timing AMPK/mTOR.
+\end{advertencia}
+
+\section{Plantilla de Microciclo para la Fase 3}
+
+\textbf{Objetivo táctico:} Maximizar la rigidez tendinosa y la desinhibición neural. El protagonismo recae en los pilares \textbf{C}, \textbf{S} y \textbf{A}; el pilar \textbf{V} se limita a tareas de apoyo (Zona 2 regenerativa).
+
+\begin{mecanismomolecular}[Isometría Supramáxima]
+Los \emph{holds} al 95-100\% 1RM (5-8 seg) exponen al OTG a tensiones extremas sin riesgo de fallo concéntrico:
+\begin{itemize}
+    \item \textbf{Desensibilización del OTG:} El umbral de activación se eleva
+    \item \textbf{Reclutamiento máximo:} Unidades motoras de alto umbral activadas
+    \item \textbf{Sin daño muscular excesivo:} Recuperación más rápida que excéntricos pesados
+\end{itemize}
+\end{mecanismomolecular}
+
+\begin{table}[htbp]
+\centering
+\caption{Microciclo tipo — Fase 3 (Fortalecimiento Tendinoso Máximo)}
+\label{tab:microciclo-fase3}
+\small
+\begin{tabular}{@{}p{2.5cm}p{9.5cm}@{}}
+\toprule
+\textbf{Día} & \textbf{Contenido y Énfasis ``Csav''} \\
+\midrule
+\rowcolor{naranja!20}
+\textbf{Lunes} & \textbf{Sentadilla Máxima + Isometría} \newline
+\checkbox\ Colágeno + Vit C previo \newline
+\checkbox\ 4-5x3-5 @ 85-90\% 1RM, tempo 4-2-1-0 \newline
+\checkbox\ \textbf{Isometría supramáxima:} Pin Squat holds de 5-8 s @ 95-100\% \newline
+\textbf{Pilares:} C + S + a (máxima activación) \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Martes} & \textbf{Zona 2 ligera - Perfusión} \newline
+30-40 min para perfundir tejidos y favorecer recuperación neural \newline
+\textbf{Pilares:} v (recuperación parasimpática) \\
+\midrule
+\rowcolor{naranja!20}
+\textbf{Miércoles} & \textbf{Press Máximo + Isometría} \newline
+\checkbox\ 4-5x3-5 @ 85-90\%, tempo 4-2-1-0 con pausa larga \newline
+\checkbox\ \textbf{Isometría:} Floor Press hold 5-8 s @ 95\% \newline
+\textbf{Pilares:} C + S + a \\
+\midrule
+\rowcolor{azulprofesional!10}
+\textbf{Jueves} & \textbf{Zona 2 ligera - Enfoque parasimpático} \newline
+Respiración diafragmática, HRV monitoring \newline
+\textbf{Pilares:} v (recuperación) \\
+\midrule
+\rowcolor{naranja!20}
+\textbf{Viernes} & \textbf{Peso Muerto Máximo + Isometría} \newline
+\checkbox\ 4-5x3-5 @ 85-90\%, tempo 3-1-X-0 \newline
+\checkbox\ Rack Pull isométrico 5-8 s @ 95\% \newline
+\textbf{Pilares:} C + S + a \\
+\midrule
+\rowcolor{grissuave}
+\textbf{Sábado} & \textbf{Movilidad / Zona 1} \newline
+Trabajo restaurativo, respiración diafragmática \\
+\midrule
+\rowcolor{grissuave}
+\textbf{Domingo} & \textbf{Descanso} \newline
+Integración estructural y neural \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{protocolovalidado}[Nivel II]
+\textbf{Estudio:} Lum \& Barbosa (2019) - \emph{Journal of Strength \& Conditioning Research}
+
+\textbf{Protocolo:} 6 semanas de isometrías supramáximas (5 s @ 100\% 1RM) 2x/semana
+
+\textbf{Resultado:} Aumento de 1RM en sentadilla de \textbf{8.3\% (p < 0.01)} sin aumento significativo de masa muscular (hipertrofia neural pura).
+
+\textbf{Mecanismo:} Desinhibición del OTG + mayor reclutamiento de unidades motoras tipo IIx.
+\end{protocolovalidado}
+
+\clearpage
+
+\section{Consideraciones para la Fase 4}
+
+La fase de descarga reduce el volumen al 50-60\% y la intensidad al 40-50\%. Se mantienen 2-3 sesiones de cuerpo completo con énfasis en el flujo sanguíneo y se introducen isometrías analgésicas (45 s @ 60-70\%) para eliminar restos de rigidez reactiva. El trabajo aeróbico se limita a Zona 1-2 ligera (20-30 min) para favorecer la recuperación parasimpática.
+
+\begin{checkpoint}
+Antes de pasar al Capítulo 7, verifica tu comprensión:
+
+\begin{enumerate}
+    \item ¿Por qué la Fase 1 enfatiza tempo lento (4-1-2-1)? \checkbox
+    \item ¿Qué pasaría si haces HIIT el Jueves en Fase 2 (24h post-fuerza pesada)? \checkbox
+    \item ¿Cuál es la ventaja de las isometrías supramáximas vs. excéntricos pesados? \checkbox
+    \item ¿Cómo ajustarías el microciclo de Fase 2 para un atleta de deportes de equipo? \checkbox
+\end{enumerate}
+
+\textbf{Respuestas correctas:}
+\begin{enumerate}
+    \item Mayor TBT = mayor señalización TGF-$\beta$ = síntesis de colágeno optimizada
+    \item Interferencia AMPK/mTOR: bloqueo de hipertrofia durante 24-48h
+    \item Menor daño muscular + misma desinhibición OTG = recuperación más rápida
+    \item Reducir volumen de hipertrofia, aumentar trabajo explosivo (jumps, sprints)
+\end{enumerate}
+\end{checkpoint}
+
+\microcopy{``Un microciclo bien diseñado es como una conversación coherente entre pilares Csav. Cada día habla, los demás escuchan y responden.''}
+
+\section{Visualización Grid: Semana Completa Integrada}
+
+\subsection{Dashboard Semanal: De Excel a la Práctica}
+
+Esta visualización muestra cómo se vería un dashboard operativo de seguimiento semanal, integrando planificación, ejecución y ajustes en tiempo real.
+
+\begin{table}[H]
+\centering
+\caption{Dashboard Semanal — Semana 8 Fase 2 (Ejemplo Real)}
+\label{tab:dashboard-semanal}
+\tiny
+\begin{tabular}{@{}p{1cm}p{1.8cm}p{1.3cm}p{1cm}p{1cm}p{1cm}p{0.8cm}p{1.2cm}@{}}
+\toprule
+\textbf{Día} & \textbf{Sesión} & \textbf{Carga Real} & \textbf{RPE} & \textbf{Dolor} & \textbf{HRV} & \textbf{ACWR} & \textbf{Status} \\
+\midrule
+\rowcolor{verdeturquesa!15}
+Lun & Upper Fuerza A & 80kg x5x5 & 8.5 & 1/10 & 52ms & 1.1 & \textcolor{verdeturquesa}{$\bullet$} Verde \\
+\rowcolor{azulacero!10}
+Mar & Zona 2 Base & 40min @ Z2 & 4 & 0/10 & 54ms & 1.0 & \textcolor{verdeturquesa}{$\bullet$} Verde \\
+\rowcolor{gray!5}
+Mié & OFF Activo & Movilidad 20' & 2 & 0/10 & 56ms & 0.9 & \textcolor{verdeturquesa}{$\bullet$} Verde \\
+\rowcolor{naranjavibrante!10}
+Jue & Lower Fuerza & 100kg x4x6 & 9 & 2/10 & 51ms & 1.2 & \textcolor{verdeturquesa}{$\bullet$} Verde \\
+\rowcolor{amarilloambar!10}
+Vie & HIIT Umbral & 6x3' @ Z4 & 8.5 & 1/10 & 49ms & 1.3 & \textcolor{amarilloambar}{$\circ$} Ámbar \\
+\rowcolor{purpura!10}
+Sáb & Lower Hiper & 70kg x4x10 & 7.5 & 3/10 & 47ms & 1.4 & \textcolor{amarilloambar}{$\circ$} Ámbar \\
+\rowcolor{gray!5}
+Dom & OFF Completo & Descanso & 0 & 2/10 & 50ms & 1.2 & \textcolor{verdeturquesa}{$\bullet$} Verde \\
+\midrule
+\multicolumn{8}{l}{\textbf{Decisión Semana 9:} ACWR llegó a 1.4 (zona ámbar) → Reducir volumen 20\% en Lun-Mar, mantener intensidad} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Grid de Progresión: 4 Semanas Comparadas}
+
+Esta tabla muestra cómo se ve la progresión real a lo largo de un mesociclo completo, permitiendo identificar patrones y ajustar.
+
+\begin{table}[H]
+\centering
+\caption{Progresión Mesociclo — Semanas 5-8 Fase 2}
+\label{tab:progresion-meso}
+\small
+\begin{tabular}{@{}p{1.8cm}p{2cm}p{2cm}p{2cm}p{2cm}@{}}
+\toprule
+\textbf{Variable} & \textbf{Sem 5} & \textbf{Sem 6} & \textbf{Sem 7} & \textbf{Sem 8} \\
+\midrule
+\rowcolor{verdeturquesa!10}
+1RM Sentadilla & 100kg & 105kg & 107kg & 110kg \\
+\rowcolor{azulacero!10}
+CMJ (cm) & 42 & 44 & 45 & 46 \\
+\rowcolor{naranjavibrante!10}
+RFD (\% base) & 100\% & 108\% & 112\% & 115\% \\
+\rowcolor{verdeturquesa!10}
+VISA-P & 82 & 85 & 87 & 89 \\
+\rowcolor{azulacero!10}
+HRV Promedio & 52ms & 51ms & 50ms & 49ms \\
+\rowcolor{amarilloambar!10}
+ACWR Máx Sem & 1.1 & 1.2 & 1.3 & 1.4 \\
+\rowcolor{naranjavibrante!10}
+Volumen Total & 12,500kg & 13,200kg & 13,800kg & 14,100kg \\
+\midrule
+\multicolumn{5}{l}{\textbf{Análisis:} Progresión lineal en fuerza (+10\%) pero HRV bajando y ACWR subiendo → Semana 9 descarga} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matriz de Ejercicios: Grid por Pilar Csav}
+
+Esta matriz operativa muestra qué ejercicios corresponden a cada pilar, facilitando la construcción de sesiones.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de Ejercicios por Pilar Csav}
+\label{tab:ejercicios-pilar}
+\small
+\begin{tabular}{@{}p{1.5cm}p{3.5cm}p{3.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Pilar} & \textbf{Ejercicios Principales} & \textbf{Tempo/Método} & \textbf{Objetivo Clave} \\
+\midrule
+\rowcolor{verdeturquesa!15}
+\textbf{C} & Isos analgésicos, Tempos lentos, Excéntricos controlados & 4-1-2-1 TBT >30s & Síntesis colágeno \\
+\rowcolor{azulacero!15}
+\textbf{S} & Isos supramáximos, Pliométricos, PAP & 5-8s @ >95\% 1RM & Stiffness máxima \\
+\rowcolor{naranjavibrante!15}
+\textbf{A} & Fuerza máxima, Sincronización, Contraste & 1-5 reps @ >85\% & Reclutamiento \\
+\rowcolor{amarilloambar!15}
+\textbf{V} & Zona 2, HIIT umbral, Capacidad aeróbica & Z2: 60-70\% FCMax & Mitocondrias \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checklist de Validación Semanal}
+
+\begin{aplicacioninmediata}[Sistema de Validación Pre-Progresión]
+Antes de avanzar a la siguiente semana, completa esta checklist:
+
+\textbf{Métricas Objetivas (70\% del peso):}
+\begin{itemize}
+    \item \checkbox\ VISA-P $\geq$ 80 (mínimo para continuar)
+    \item \checkbox\ HRV $\geq$ 45ms o dentro de 10\% del baseline personal
+    \item \checkbox\ ACWR < 1.5 (riesgo de lesión si >1.5)
+    \item \checkbox\ Dolor post-sesión $\leq$ 3/10 en todas las sesiones
+    \item \checkbox\ Completadas $\geq$ 5/6 sesiones planificadas
+\end{itemize}
+
+\textbf{Métricas Subjetivas (30\% del peso):}
+\begin{itemize}
+    \item \checkbox\ Energía percibida $\geq$ 6/10
+    \item \checkbox\ Calidad de sueño $\geq$ 7/10
+    \item \checkbox\ Motivación para entrenar $\geq$ 7/10
+    \item \checkbox\ Sin señales de sobreentrenamiento (irritabilidad, insomnio, apatía)
+\end{itemize}
+
+\textbf{Decisión:}
+\begin{itemize}
+    \item \textbf{8-10 checks:} \textcolor{verdeturquesa}{VERDE} → Progresa según plan
+    \item \textbf{6-7 checks:} \textcolor{amarilloambar}{ÁMBAR} → Repite semana con -10\% volumen
+    \item \textbf{<6 checks:} \textcolor{red}{ROJO} → Descarga inmediata 3-5 días
+\end{itemize}
+\end{aplicacioninmediata}
+
+\progressbar{3.8}{Completado: 32\% del libro}

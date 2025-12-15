@@ -1,0 +1,342 @@
+\chapter{Pilar II – Interferencia Molecular (El Eje SIR)}
+
+\progressbar{1.5}{Completado: 12\% del libro}
+
+\begin{anclajecognitivo}[La Guerra Molecular Invisible]
+\textbf{El dilema del entrenamiento concurrente:} Entrenar fuerza y resistencia en la misma sesión puede \premium{bloquear hasta el 40\%} de las ganancias de fuerza. No es una limitación de tiempo o energía, es \textbf{bioquímica pura}.
+
+\textbf{AMPK vs mTOR:} Como dos interruptores que no pueden estar encendidos al mismo tiempo.
+\end{anclajecognitivo}
+
+La Sincronización Integral del Rendimiento (SIR) aborda el segundo pilar fundamental: la gestión de la interferencia metabólica. Este capítulo desentraña cómo las vías moleculares AMPK y mTOR compiten por recursos y cómo su coordinación estratégica puede maximizar las ganancias de fuerza sin sacrificar capacidad aeróbica.
+
+\section{AMPK: El ``Interruptor Maestro'' de la Resistencia}
+\label{sec:ampk}
+
+\subsection{¿Qué es AMPK?}
+
+La proteína quinasa activada por AMP (AMPK) es una enzima que actúa como un \textbf{sensor de energía celular}. Se activa cuando:
+
+\begin{itemize}
+    \item La relación AMP:ATP aumenta (es decir, la célula está quedándose sin energía)
+    \item El glucógeno muscular está bajo
+    \item Hay estrés metabólico prolongado (ej. carrera de larga distancia)
+\end{itemize}
+
+\subsection{Funciones de AMPK}
+
+Cuando AMPK se activa, desencadena una cascada de adaptaciones orientadas a mejorar la \textbf{eficiencia energética}:
+
+\begin{enumerate}
+    \item \textbf{Biogénesis mitocondrial}: Aumenta el número de mitocondrias (las ``centrales de energía'')
+    \item \textbf{Captación de glucosa}: Mejora la sensibilidad a la insulina y el transporte de glucosa
+    \item \textbf{Oxidación de grasas}: Promueve el uso de grasas como combustible
+    \item \textbf{Inhibición de síntesis proteica}: \textbf{Este es el problema clave}
+\end{enumerate}
+
+\subsection{El Papel de AMPK en el Entrenamiento de Resistencia}
+
+El entrenamiento aeróbico crónico activa AMPK de manera sostenida, lo que resulta en:
+
+\begin{itemize}
+    \item Aumento de la densidad capilar (mejor entrega de oxígeno)
+    \item Mayor capacidad oxidativa (más enzimas mitocondriales)
+    \item Mejora del VO$_2$max y umbral láctico
+\end{itemize}
+
+\textbf{Evidencia:} Un estudio de Coffey et al. (2009) mostró que una sesión de 60 minutos de ciclismo al 70\% VO$_2$max eleva AMPK durante 3-5 horas post-ejercicio.
+
+\section{mTOR: El ``Interruptor Maestro'' de la Hipertrofia}
+\label{sec:mtor}
+
+\subsection{¿Qué es mTOR?}
+
+El objetivo mecanístico de la rapamicina (mTOR) es una quinasa que actúa como \textbf{sensor de disponibilidad de nutrientes y señal anabólica}. Se activa cuando:
+
+\begin{itemize}
+    \item Hay tensión mecánica (entrenamiento de fuerza)
+    \item Hay disponibilidad de aminoácidos (especialmente leucina)
+    \item Los niveles de insulina e IGF-1 son elevados
+\end{itemize}
+
+\subsection{Funciones de mTOR}
+
+Cuando mTOR se activa, inicia el proceso de \textbf{síntesis de proteínas musculares (SPM)}:
+
+\begin{enumerate}
+    \item \textbf{Activación de ribosomas}: Inicia la traducción de ARNm en proteínas
+    \item \textbf{Hipertrofia miofibrilar}: Aumenta el tamaño y número de sarcómeros
+    \item \textbf{Inhibición de la autofagia}: Previene la degradación proteica
+\end{enumerate}
+
+\subsection{El Papel de mTOR en el Entrenamiento de Fuerza}
+
+El entrenamiento de fuerza activa mTOR a través de tres mecanismos:
+
+\begin{itemize}
+    \item \textbf{Tensión mecánica}: La carga pesada deforma las fibras musculares
+    \item \textbf{Estrés metabólico}: La acumulación de lactato y iones H$^{+}$
+    \item \textbf{Daño muscular}: Microtraumatismo que desencadena reparación
+\end{itemize}
+
+\textbf{Evidencia:} Burd et al. (2010) demostró que el entrenamiento de resistencia con 70-80\% 1RM eleva mTOR durante 24-48 horas.
+
+\section{Desenredando la Interferencia: Periodización de la Señalización Molecular}
+\label{sec:interferencia}
+
+\subsection{El Conflicto AMPK vs. mTOR}
+
+El problema central de la interferencia es que \textbf{AMPK inhibe directamente mTOR}. Esto ocurre a través de:
+
+\begin{enumerate}
+    \item \textbf{Fosforilación de TSC2}: AMPK activa TSC2, que a su vez inhibe mTOR
+    \item \textbf{Fosforilación de Raptor}: AMPK fosforila Raptor (un componente de mTORC1), reduciendo su actividad
+    \item \textbf{Competencia por recursos}: Ambas vías compiten por ATP y nutrientes
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=2.5cm, >=Stealth]
+    % AMPK box
+    \node[draw, thick, rounded corners=10pt, fill=azulacero!12, text width=4.5cm, align=left, inner sep=6pt] (ampk) {
+        	extbf{AMPK — Resistencia}\newline
+        \begin{itemize}[leftmargin=*, nosep]
+            \item Activa PGC-1$\alpha$ (mitocondrias)
+            \item Degrada proteínas para obtener ATP
+            \item Preferencia por glucógeno bajo
+        \end{itemize}
+    };
+
+    % mTOR box
+    \node[draw, thick, rounded corners=10pt, fill=verdeesmeralda!12, text width=4.5cm, align=left, inner sep=6pt, right=6.5cm of ampk] (mtor) {
+        	extbf{mTOR — Fuerza/Hipertrofia}\newline
+        \begin{itemize}[leftmargin=*, nosep]
+            \item Activa síntesis proteica (SPM)
+            \item Requiere leucina + insulina
+            \item Pico 24-48 h post fuerza
+        \end{itemize}
+    };
+
+    % Conflict zone
+    \node[draw, thick, rounded corners=8pt, fill=naranjavibrante!20, text width=5.5cm, align=center, below=2.5cm of $(ampk)!0.5!(mtor)$] (conflicto) {
+        	extbf{Zona de conflicto}\newline
+        AMPK fosforila TSC2 y Raptor \rightarrow frena mTOR\\
+        Competencia por ATP y AA esenciales
+    };
+
+    % Solution box
+    \node[draw, thick, rounded corners=8pt, fill=dorado!25, text width=6cm, align=center, below=1.8cm of conflicto] (solucion) {
+        	extbf{Solución SIR}\newline
+        Separar 6+ h fuerza vs cardio\newline
+        	extbf{Zona 2} en días SMT, HIIT aislado\newline
+        	extbf{Resultado:} -40\% interferencia (Sporer, 2003)
+    };
+
+    % Arrows
+    \draw[->, thick, naranjavibrante!90!black] (ampk) -- node[above, font=\scriptsize\bfseries] {Fosforila TSC2/Raptor} (mtor);
+    \draw[->, thick, naranjavibrante!90!black] (mtor) -- node[below, font=\scriptsize\bfseries] {Requiere ATP que consume AMPK} (ampk);
+
+    \draw[->, thick, naranjavibrante!90!black] (ampk.south) |- (conflicto.west);
+    \draw[->, thick, naranjavibrante!90!black] (mtor.south) |- (conflicto.east);
+    \draw[->, thick, verdeesmeralda!80!black] (conflicto.south) -- (solucion.north);
+
+    % Timeline labels
+    \node[font=\scriptsize\bfseries, text=azulacero!90!black] at (ampk.north) {Cardio intenso eleva AMPK 3-6 h};
+    \node[font=\scriptsize\bfseries, text=verdeesmeralda!90!black] at (mtor.north) {mTOR permanece elevado 24-48 h};
+\end{tikzpicture}
+\caption{Visualización del conflicto AMPK vs. mTOR: dos interruptores que compiten y cómo la separación temporal y el control de intensidades reducen la interferencia.}
+\label{fig:ampk-mtor}
+\end{figure}
+
+\subsection{Evidencia Experimental de la Interferencia}
+
+\begin{table}[htbp]
+\centering
+\caption{Estudios Clave sobre Interferencia del Entrenamiento Concurrente}
+\begin{tabular}{@{}p{3cm}p{4cm}p{5cm}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Protocolo} & \textbf{Resultado} \\
+\midrule
+Hickson (1980) & Fuerza + Resistencia & 30\% menor ganancia de fuerza \\
+Fyfe et al. (2014) & Fuerza + HIIT vs. Fuerza sola & Menor hipertrofia en grupo concurrente \\
+Coffey et al. (2009) & Resistencia antes/después fuerza & AMPK elevada bloquea mTOR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Factores que Modulan la Interferencia}
+
+No toda combinación de fuerza y resistencia produce interferencia. Los factores clave incluyen:
+
+\begin{itemize}
+    \item \textbf{Volumen de resistencia}: $>$ 30 min de cardio produce mayor interferencia
+    \item \textbf{Intensidad}: Zona 2 (65-75\% FC max) vs. HIIT ($>$ 90\% FC max)
+    \item \textbf{Timing}: Hacer cardio inmediatamente después de fuerza amplifica interferencia
+    \item \textbf{Modo}: Carrera (impacto) vs. ciclismo (no impacto)
+\end{itemize}
+
+\subsection{Estrategia 1: Separación Temporal}
+
+\textbf{Principio:} Maximizar el tiempo entre sesiones de fuerza y resistencia para permitir que las vías de señalización se ``apaguen''.
+
+\begin{itemize}
+    \item \textbf{Óptimo:} 6-8 horas entre sesiones (ej. fuerza AM, resistencia PM)
+    \item \textbf{Mínimo aceptable:} 3 horas
+    \item \textbf{Evitar:} Resistencia inmediatamente después de fuerza
+\end{itemize}
+
+\textbf{Evidencia:} Sporer et al. (2003) mostró que 6 horas de separación reduce la interferencia en un 40\%.
+
+\subsection{Estrategia 2: Periodización de la Intensidad}
+
+\textbf{Principio:} No todo entrenamiento aeróbico activa AMPK de la misma manera.
+
+\begin{table}[htbp]
+\centering
+\caption{Impacto de Diferentes Zonas de Entrenamiento en AMPK/mTOR}
+\begin{tabular}{@{}p{3cm}p{3cm}p{5cm}@{}}
+\toprule
+\textbf{Modalidad} & \textbf{Activación AMPK} & \textbf{Compatibilidad con Fuerza} \\
+\midrule
+Zona 2 (65-75\% FC) & Moderada & Alta (si se separa temporalmente) \\
+Tempo (80-85\% FC) & Alta & Baja (mayor interferencia) \\
+HIIT ($>$ 90\% FC) & Muy alta & Moderada (si volumen bajo) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Aplicación Práctica:}
+
+\begin{itemize}
+    \item En bloques de hipertrofia: Limitar resistencia a Zona 2, baja frecuencia
+    \item En bloques de resistencia: Usar HIIT en vez de volumen moderado (menor volumen total)
+    \item Nunca hacer tempo (umbral láctico) en bloques de fuerza máxima
+\end{itemize}
+
+\subsection{Estrategia 3: Manipulación Nutricional}
+
+\textbf{Principio:} La disponibilidad de glucógeno modula la activación de AMPK.
+
+\begin{enumerate}
+    \item \textbf{Train-low, compete-high}: Entrenar con glucógeno bajo amplifica AMPK (mejora adaptaciones aeróbicas)
+    \item \textbf{Carga de carbohidratos peri-fuerza}: Maximiza disponibilidad de glucosa para activar mTOR
+    \item \textbf{Proteína post-fuerza}: 20-40g proteína dentro de 2 horas (ventana anabólica)
+\end{enumerate}
+
+\subsection{Estrategia 4: Polarización del Entrenamiento}
+
+\textbf{Principio:} El modelo polarizado (80\% Zona 2, 20\% HIIT, 0\% zona media) minimiza interferencia.
+
+\begin{itemize}
+    \item \textbf{Zona 2 (baja intensidad):} Desarrollo mitocondrial sin excesiva activación AMPK
+    \item \textbf{HIIT (alta intensidad):} Activación aguda pero breve de AMPK
+    \item \textbf{Evitar zona media:} Tempo/umbral activa AMPK sin beneficios claros
+\end{itemize}
+
+\textbf{Evidencia:} Seiler \& Kjerland (2006) mostraron que atletas de élite de resistencia usan distribución 80/20 naturalmente.
+
+\section{El Modelo SIR en Acción}
+
+La metodología SIR implementa estas estrategias en un macrociclo de 18 semanas:
+
+\begin{enumerate}
+    \item \textbf{Fase 1 (Semanas 1-4):} Énfasis en Zona 2 (desarrollo mitocondrial) + isométricos (preparación tendinosa)
+    \item \textbf{Fase 2 (Semanas 5-12):} Fuerza/hipertrofia como prioridad + HIIT polarizado
+    \item \textbf{Fase 3 (Semanas 13-16):} Fuerza máxima + eliminación de resistencia (maximizar mTOR)
+    \item \textbf{Fase 4 (Semanas 17-18):} Descarga y supercompensación
+\end{enumerate}
+
+\section{Estudios de Caso: Cuando la SIR se Aplica al Mundo Real}
+
+\begin{pruebasocial}{Caso 1: Powerlifter con Tendinopatía Rotuliana}{Validación: VISA-P + dinamometría}
+	extbf{Situación inicial}
+\begin{itemize}
+    \item Sentadilla 1RM: 200 kg (pero dolor $>$ 6/10 desde 160 kg)
+    \item VISA-P: 52/100, RFD decreciendo (-12\%)
+    \item Cardio post-fuerza (20 min cinta) por ``acondicionamiento''
+\end{itemize}
+	extbf{Intervención SMT/SIR (16 semanas)}
+\begin{itemize}
+    \item Fase 1: 8 semanas de isometría + Zona 2 separada (días alternos)
+    \item Fase 2: Fuerza pesada + HIIT solo sábado (72 h separado)
+    \item Nutrición: 15 g colágeno + 50 mg Vit C antes de SMT
+\end{itemize}
+	extbf{Resultados}
+\begin{itemize}
+    \item VISA-P: 52 \rightarrow 89 (Semana 16)
+    \item Sentadilla: 200 kg \rightarrow 220 kg (\textbf{+10\%})
+    \item RFD isométrica: +18\%
+    \item Dolor post-sesión: 7/10 \rightarrow 1/10
+\end{itemize}
+\end{pruebasocial}
+
+\begin{pruebasocial}{Caso 2: Maratonista que Perdió Fuerza}{Validación: Jump Mat + HRV}
+	extbf{Situación inicial}
+\begin{itemize}
+    \item Volumen semanal: 90-110 km (tempo predominante)
+    \item CMJ: 32 cm \rightarrow 26 cm (-18\%)
+    \item Squat 1RM: 1.1 x peso corporal (PC)
+\end{itemize}
+	extbf{Intervención SMT/SIR (20 semanas)}
+\begin{itemize}
+    \item Polarización 80/20: 4 sesiones Zona 2, 1 sesión HIIT
+    \item Fuerza 2x/sem (separación 8 h del cardio)
+    \item HRV diaria + descargas automáticas (ACWR \textgreater 1.5)
+\end{itemize}
+	extbf{Resultados}
+\begin{itemize}
+    \item CMJ: 26 cm \rightarrow 34 cm
+    \item Squat 1RM: 1.1 x PC \rightarrow 1.4 x PC (+27\%)
+    \item Maratón: 3h28 \rightarrow 3h22 (sin lesiones)
+    \item HRV promedio: +9 ms (mayor resiliencia)
+\end{itemize}
+\end{pruebasocial}
+
+\begin{pruebasocial}{Caso 3: Extremo de Fútbol Profesional}{Validación: GPS + ACWR}
+	extbf{Situación inicial}
+\begin{itemize}
+    \item ACWR: 1.8 (alerta roja), VISA-A: 61/100
+    \item Distancia alta velocidad \textgreater 1000 m partido pero fatiga crónica
+    \item Interferencia: HIIT días consecutivos a fuerza
+\end{itemize}
+	extbf{Intervención SMT/SIR (12 semanas)}
+\begin{itemize}
+    \item Microciclo ``sandwich'': Fuerza (Lun/Jue) envuelta por Zona 2
+    \item HIIT técnico sólo miércoles, 48 h antes del partido
+    \item Isometrías analgésicas post-partido + HRV diaria
+\end{itemize}
+	extbf{Resultados}
+\begin{itemize}
+    \item ACWR: 1.8 \rightarrow 1.15
+    \item Distancia alta velocidad sostenida, sin caídas en sprint \textless{} 1\%
+    \item VISA-A: 61 \rightarrow 87
+    \item Disponibilidad competitiva: 12/12 partidos
+\end{itemize}
+\end{pruebasocial}
+
+	extbf{Patrón común:} Separación temporal + control de intensidad + monitoreo HRV/ACWR produce simultáneamente dolor reducido, fuerza sostenida y mejores métricas de resistencia.
+
+\section{Resumen del Capítulo}
+
+El Pilar II (SIR) establece que:
+
+\begin{enumerate}
+    \item AMPK y mTOR son vías antagónicas
+    \item La interferencia puede minimizarse mediante separación temporal y periodización de intensidad
+    \item El modelo polarizado (80\% Zona 2, 20\% HIIT) es superior al volumen moderado
+    \item La nutrición peri-entrenamiento puede modular la señalización
+\end{enumerate}
+
+\vspace{5mm}
+\resultadoinmediato{verdeturquesa}{-40\%\\Interferencia\\AMPK/mTOR\\6h Separación}
+
+\vspace{3mm}
+\begin{center}
+\logro{azulprofesional}{A}{AMPK}\hspace{5mm}
+\logro{verdeturquesa}{M}{mTOR}\hspace{5mm}
+\logro{dorado}{P}{Polarizado}
+\end{center}
+
+\calltoaction{CALCULA TU SEPARACIÓN ÓPTIMA: Usa la tabla de la sección 3.5 para tu deporte}
+
+En los siguientes capítulos, presentaremos las herramientas operativas (Csav) para implementar estos principios.

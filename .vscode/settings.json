@@ -1,0 +1,31 @@
+{
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "pdflatex ➞ biber ➞ pdflatex ×2",
+            "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "pdflatex",
+            "command": "/Library/TeX/texbin/pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOCFILE%"
+            ]
+        },
+        {
+            "name": "biber",
+            "command": "/Library/TeX/texbin/biber",
+            "args": ["%DOCFILE%"]
+        }
+    ],
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.message.welcome.show": false,
+    "latex-workshop.intellisense.package.enabled": true,
+    "latex-workshop.texcount.autorun": true,
+    "liveServer.settings.port": 5501,
+    "idf.pythonInstallPath": "/usr/bin/python3"
+}

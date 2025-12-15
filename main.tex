@@ -1,0 +1,1315 @@
+\documentclass[12pt,a4paper,oneside]{book}
+
+% Language and encoding
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Essential packages
+\usepackage{geometry}
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+}
+
+% Graphics and figures
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% Mathematics
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% Colors and links
+\usepackage{xcolor}
+
+% Define custom colors - PALETA PREMIUM DESLUMBRANTE
+% Colores primarios - Alta vibración y contraste profesional
+\definecolor{verdeturquesa}{HTML}{00D9A3}       % Verde turquesa brillante - anclajes cognitivos
+\definecolor{azulprofesional}{HTML}{0066FF}     % Azul eléctrico profesional - neural
+\definecolor{amarilloambar}{HTML}{FFB800}       % Amarillo ámbar intenso - advertencias positivas
+\definecolor{naranja}{HTML}{FF6B35}             % Naranja coral vibrante - zona riesgo
+\definecolor{naranjavibrante}{HTML}{FF4500}     % Naranja fuego - alertas críticas
+\definecolor{purpura}{HTML}{9D4EDD}             % Púrpura real - mecanismos moleculares
+\definecolor{dorado}{HTML}{FFD700}              % Dorado metálico puro - premium badges
+\definecolor{grissuave}{HTML}{E8E9EB}           % Gris platino - fondos neutrales
+\definecolor{azulacero}{HTML}{4A90E2}           % Azul acero premium - datos
+\definecolor{verdeesmeralda}{HTML}{00F5A0}      % Verde esmeralda brillante - éxito/CTAs
+
+% Colores complementarios - Sistema de degradados avanzado
+\definecolor{azulcobalto}{HTML}{0047AB}         % Azul cobalto - fondos profundos
+\definecolor{verdelima}{HTML}{32CD32}           % Verde lima - contraste alto
+\definecolor{magenta}{HTML}{FF00FF}             % Magenta - acentos especiales
+\definecolor{cyan}{HTML}{00FFFF}                % Cyan brillante - tecnología
+\definecolor{rosadoelectrico}{HTML}{FF1493}     % Rosa eléctrico - destacados femeninos
+\definecolor{violetaprofundo}{HTML}{8B00FF}     % Violeta profundo - ciencia avanzada
+\definecolor{turquesaneon}{HTML}{40E0D0}        % Turquesa neón - innovación
+\definecolor{coraldeslumbrante}{HTML}{FF7F50}   % Coral deslumbrante - calidez profesional
+
+% Advanced boxes and frames for pedagogical elements
+\usepackage{framed}
+\usepackage{fancybox}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Configure tcolorbox for better margin handling
+\tcbset{
+    width=\textwidth,
+    boxsep=2mm,
+    left=3mm,
+    right=3mm,
+    breakable,
+    enhanced jigsaw
+}
+
+% Enhanced list environments
+\usepackage{enumitem}
+
+% Comando personalizado para prevenir saltos de página no deseados
+\newcommand{\needspace}[1]{\par\penalty-100\vskip0pt plus #1\penalty10000\vskip0pt plus -#1\relax}
+
+% Microtype for better typography (disabled expansion for BasicTeX compatibility)
+\usepackage[protrusion=true, expansion=false]{microtype}
+
+% URL breaking (using only url package, compatible with BasicTeX)
+\usepackage{url}
+\urlstyle{same}
+\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do\&}
+
+% Better handling of text overflow
+\tolerance=1000
+\emergencystretch=2em
+\hfuzz=1pt % Allow small overflows without warning
+
+% TikZ for diagrams and visual elements
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, decorations.pathreplacing, shadows}
+
+% Shadows library for drop shadows
+\tikzset{
+    drop shadow/.style={
+        shadow xshift=1pt,
+        shadow yshift=-1pt,
+        opacity=.5,
+        fill=black!50
+    }
+}
+
+% Symbols for icons
+\usepackage{pifont}
+% wasysym removed for BasicTeX compatibility
+
+% For checkboxes in checklists
+\newcommand{\checkbox}{$\square$}
+\newcommand{\checkedbox}{$\boxtimes$}
+
+% Icons as text commands (pdflatex compatible)
+\newcommand{\iconcheck}{\ding{51}}
+\newcommand{\iconlock}{\ding{127}}
+\newcommand{\icontarget}{\ding{72}}
+\newcommand{\iconlight}{\ding{73}}
+\newcommand{\icontrophy}{\ding{74}}
+\newcommand{\iconbulb}{\ding{46}}
+\newcommand{\iconwarning}{\ding{43}}
+\newcommand{\iconclock}{\ding{167}}
+\newcommand{\iconbrain}{\ding{170}}
+\newcommand{\iconheart}{\ding{170}}
+
+% ==================== TÉCNICAS PSICOLÓGICAS VISUALIZADAS ====================
+
+% 1. ANCLAJE COGNITIVO (retrieval cue) - OPTIMIZADO CONTRASTE
+\newtcolorbox{anclajecognitivo}[1][]{
+    enhanced,
+    colback=verdeturquesa!8,
+    colframe=verdeturquesa!85!black,
+    fonttitle=\bfseries\color{white},
+    title={\iconbulb\ ANCLAJE COGNITIVO: #1},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=verdeturquesa!85!black, drop shadow={opacity=0.4}},
+    drop shadow={opacity=0.25},
+    breakable=false,
+    before upper={\needspace{8\baselineskip}\parindent15pt},
+    left=5mm,
+    borderline west={3pt}{0pt}{dorado!80}
+}
+
+% 2. CHECKPOINT DE COMPRENSIÓN - OPTIMIZADO CONTRASTE
+\newtcolorbox{checkpoint}{
+    enhanced,
+    colback=azulprofesional!8,
+    colframe=azulprofesional!85!black,
+    fonttitle=\bfseries\color{white},
+    title={\icontarget\ CHECKPOINT: ¿Puedes explicar esto?},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=azulprofesional!85!black, drop shadow={opacity=0.4}},
+    drop shadow={opacity=0.25},
+    breakable,
+    borderline west={3pt}{0pt}{azulprofesional!70}
+}
+
+% 3. APLICACIÓN INMEDIATA - OPTIMIZADO CONTRASTE
+\newtcolorbox{aplicacioninmediata}[1][]{
+    enhanced,
+    colback=verdeesmeralda!10,
+    colframe=verdeesmeralda!80!black,
+    fonttitle=\bfseries\color{white},
+    title={\iconcheck\ APLICACIÓN INMEDIATA: #1},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=verdeesmeralda!80!black, drop shadow={opacity=0.4}},
+    drop shadow={opacity=0.3},
+    breakable=false,
+    before upper={\parindent15pt},
+    borderline west={4pt}{0pt}{dorado!90},
+    overlay={\node[fill=dorado!90, text=white, font=\tiny\bfseries, anchor=north east, rounded corners=3pt, inner sep=3pt] at (frame.north east) {PREMIUM};}
+}
+
+% 4. PROTOCOLO VALIDADO (nivel evidencia) - MEJORADO
+\newtcolorbox{protocolovalidado}[1][Nivel I]{
+    enhanced,
+    colback=dorado!10,
+    colframe=dorado,
+    fonttitle=\bfseries,
+    title={\icontrophy\ PROTOCOLO VALIDADO - Evidencia #1},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=dorado, drop shadow={opacity=0.4}},
+    drop shadow={opacity=0.3, shadow xshift=2pt, shadow yshift=-2pt},
+    breakable,
+    frame hidden,
+    borderline west={4pt}{0pt}{dorado},
+    borderline east={1pt}{0pt}{dorado!30}
+}
+
+% 5. ADVERTENCIA / ZONA ROJA - OPTIMIZADO CONTRASTE
+\newtcolorbox{advertencia}[1][]{
+    enhanced,
+    colback=naranja!12,
+    colframe=naranja!85!black,
+    fonttitle=\bfseries\color{white},
+    title={\iconwarning\ ADVERTENCIA: #1},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=naranja!85!black, drop shadow={opacity=0.5}},
+    drop shadow={opacity=0.3},
+    breakable,
+    borderline west={4pt}{0pt}{naranja!90},
+    borderline north={2pt}{0pt}{naranja!70}
+}
+
+% 6. MECANISMO MOLECULAR (caja técnica) - OPTIMIZADO CONTRASTE
+\newtcolorbox{mecanismomolecular}[1][]{
+    enhanced,
+    colback=purpura!8,
+    colframe=purpura!85!black,
+    fonttitle=\bfseries\color{white},
+    title={\iconbrain\ MECANISMO MOLECULAR: #1},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=purpura!85!black, drop shadow={opacity=0.4}},
+    drop shadow={opacity=0.25},
+    breakable,
+    borderline west={3pt}{0pt}{purpura!80},
+    overlay={\node[fill=azulprofesional!85!black, text=white, font=\scriptsize\bfseries, anchor=south east, rounded corners=3pt, inner sep=3pt] at (frame.south east) {CIENCIA};}
+}
+
+% 7. MICRO-COPY MOTIVACIONAL (mejorado con borde sutil)
+\newcommand{\microcopy}[1]{%
+    \begin{center}
+    \begin{tikzpicture}
+        \node[
+            draw=azulprofesional!50,
+            fill=grissuave,
+            rounded corners=6pt,
+            inner sep=10pt,
+            text width=0.8\textwidth,
+            align=center,
+            font=\small\itshape,
+            text=azulprofesional
+        ] {#1};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% NUEVO: Nota marginal premium
+\newcommand{\marginnote}[1]{%
+    \marginpar{%
+        \raggedright\footnotesize\color{verdeturquesa}%
+        \fbox{\parbox{0.9\marginparwidth}{%
+            \centering\bfseries #1%
+        }}%
+    }%
+}
+
+% NUEVO: Badge de certificación - OPTIMIZADO
+\newcommand{\certbadge}[1]{%
+    \begin{center}
+    \begin{tikzpicture}
+        \node[
+            star,
+            star points=8,
+            star point ratio=2,
+            fill=dorado!85!black,
+            draw=dorado!90,
+            minimum size=2.5cm,
+            line width=3pt,
+            drop shadow={opacity=0.5, shadow xshift=4pt, shadow yshift=-4pt}
+        ] (badge) {};
+        \node[text width=2cm, align=center, font=\small\bfseries, text=white] 
+            at (badge.center) {#1};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% NUEVO: Highlight premium
+\newcommand{\premium}[1]{%
+    \colorbox{dorado!20}{\textbf{\color{dorado!80!black}#1}}%
+}
+
+% 8. PROGRESS BAR (gamificación mejorada)
+\newcommand{\progressbar}[2]{%
+    \begin{tikzpicture}
+        \fill[grissuave] (0,0) rectangle (10,0.4);
+        \fill[verdeturquesa] (0,0) rectangle (#1,0.4);
+        \draw[verdeturquesa, line width=0.5pt] (0,0) rectangle (10,0.4);
+        \node[right, font=\small\bfseries] at (10.3,0.2) {#2};
+        % Mini badge
+        \node[fill=dorado, text=black, font=\tiny\bfseries, inner sep=2pt, rounded corners=2pt] at (#1,0.6) {$\checkmark$};
+    \end{tikzpicture}
+}
+
+% 9. BADGE/ACHIEVEMENT
+\newcommand{\badge}[2]{%
+    \begin{tikzpicture}
+        \node[star, star points=5, star point ratio=2.5, draw=#1, fill=#1!20, minimum size=1.2cm] {};
+        \node[text width=2cm, align=center] at (0,-1) {\scriptsize #2};
+    \end{tikzpicture}
+}
+
+% ==================== TÉCNICAS PSICOLÓGICAS ADICIONALES ====================
+
+% 10. EFECTO ZEIGARNIK - Progreso incompleto (motivación continuada) - OPTIMIZADO
+\newcommand{\taskprogress}[3]{%
+    \begin{tcolorbox}[
+        enhanced,
+        colback=amarilloambar!8,
+        colframe=amarilloambar!80!black,
+        boxrule=2pt,
+        arc=3mm,
+        left=5mm,
+        right=5mm,
+        top=4mm,
+        bottom=4mm,
+        drop shadow={opacity=0.25}
+    ]
+    \textbf{\color{amarilloambar!90!black}#1}\\[3mm]
+    \begin{tikzpicture}
+        \fill[grissuave] (0,0) rectangle (0.9\linewidth,0.5);
+        \fill[amarilloambar!80!black] (0,0) rectangle (#2,0.5);
+        \draw[amarilloambar!80!black, line width=1.5pt] (0,0) rectangle (0.9\linewidth,0.5);
+        \node[right, font=\small\bfseries, color=amarilloambar!90!black] at (0.91\linewidth,0.25) {#3};
+    \end{tikzpicture}
+    \end{tcolorbox}
+}
+
+% 11. TEORÍA DE LA AUTORIDAD - Citas de expertos
+\newtcolorbox{citaexperto}[2]{
+    enhanced,
+    colback=azulprofesional!3,
+    colframe=azulprofesional!50,
+    boxrule=0pt,
+    frame hidden,
+    borderline west={3pt}{0pt}{azulprofesional},
+    fonttitle=\small\bfseries,
+    title={\iconbrain\ #1},
+    coltitle=azulprofesional,
+    attach boxed title to top left={yshift=-2mm, xshift=3mm},
+    boxed title style={
+        colback=azulprofesional!10,
+        boxrule=0pt,
+        arc=2mm
+    },
+    left=5mm,
+    breakable=false,
+    before upper={\needspace{8\baselineskip}\parindent15pt},
+    overlay={
+        \node[fill=dorado, text=black, font=\tiny\bfseries,
+              rounded corners=2pt, inner sep=2pt, anchor=south east]
+              at (frame.south east) {#2};
+    }
+}
+
+% 12. EFECTO HALO - Diseño premium para conceptos clave - OPTIMIZADO
+\newtcolorbox{conceptopremium}[1]{
+    enhanced,
+    colback=dorado!8,
+    colframe=dorado!85!black,
+    boxrule=3pt,
+    arc=5mm,
+    fonttitle=\LARGE\bfseries\color{white},
+    title=#1,
+    attach boxed title to top center={yshift=-4mm},
+    boxed title style={
+        colback=dorado!85!black,
+        boxrule=0pt,
+        arc=4mm,
+        drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}
+    },
+    drop shadow={opacity=0.3, shadow xshift=4pt, shadow yshift=-4pt},
+    borderline west={5pt}{0pt}{dorado!80},
+    borderline east={5pt}{0pt}{dorado!80},
+    left=10mm,
+    right=10mm,
+    top=10mm,
+    bottom=10mm
+}
+
+% 13. ARQUITECTURA DE ELECCIÓN (NUDGE) - Opciones recomendadas
+\newcommand{\opcionrecomendada}[2]{%
+    \begin{tcolorbox}[
+        enhanced,
+        colback=verdeturquesa!10,
+        colframe=verdeturquesa,
+        boxrule=2pt,
+        arc=3mm,
+        left=4mm,
+        right=4mm,
+        overlay={
+            \node[fill=dorado, text=black, font=\small\bfseries, 
+                  rounded corners=3pt, inner sep=3pt, anchor=north east] 
+                  at (frame.north east) {RECOMENDADO};
+        }
+    ]
+    \textbf{\Large #1}\\[3mm]
+    #2
+    \end{tcolorbox}
+}
+
+% 14. PRINCIPIO DE ESCASEZ - Información crítica limitada
+\newtcolorbox{infoexclusiva}[1]{
+    enhanced,
+    colback=naranja!8,
+    colframe=naranja,
+    boxrule=2pt,
+    arc=3mm,
+    fonttitle=\bfseries,
+    title={\iconlock\ INFORMACIÓN EXCLUSIVA: #1},
+    coltitle=white,
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={
+        colback=naranja,
+        boxrule=0pt,
+        arc=2mm,
+        drop shadow={opacity=0.4}
+    },
+    borderline west={4pt}{0pt}{dorado},
+    overlay={
+        \node[fill=dorado!20, text=naranja, font=\tiny\bfseries, 
+              rounded corners=2pt, inner sep=2pt, anchor=south east] 
+              at (frame.south east) {ACCESO LIMITADO};
+    }
+}
+
+% 15. FEEDBACK INMEDIATO - VERSIÓN DESLUMBRANTE CON EFECTOS PREMIUM
+\newcommand{\resultadoinmediato}[2]{%
+    \begin{center}
+    \begin{tikzpicture}[scale=1.15]
+        % Halo exterior luminoso - efecto glow multi-capa
+        \foreach \r in {2.8, 2.75, 2.7, 2.65, 2.6, 2.55, 2.5} {
+            \pgfmathsetmacro{\op}{0.08*(2.8-\r)*8}
+            \draw[#1, line width=1pt, opacity=\op] (0,0) circle (\r cm);
+        }
+
+        % Anillos de energía exterior
+        \foreach \r in {2.55, 2.45, 2.35} {
+            \draw[cyan!60, line width=1.5pt, opacity=0.3,
+                  dash pattern=on 2pt off 1pt] (0,0) circle (\r cm);
+        }
+
+        % Base con gradiente radial sofisticado
+        \shade[
+            inner color=#1!30,
+            outer color=#1!5,
+            opacity=0.5
+        ] (0,0) circle (2.4cm);
+
+        % Círculo principal con efecto 3D mejorado y brillo
+        \shade[
+            ball color=#1!70,
+            opacity=0.6
+        ] (0,0) circle (2.3cm);
+
+        % Anillo principal con degradado doble
+        \node[
+            circle,
+            draw=#1,
+            fill=white,
+            line width=6pt,
+            minimum size=4.8cm,
+            drop shadow={opacity=0.6, shadow xshift=5pt, shadow yshift=-5pt},
+            path fading=circle with fuzzy edge 15 percent
+        ] (circle) at (0,0) {};
+
+        % Anillo interior brillante
+        \draw[#1!80, line width=3pt, dashed,
+              dash pattern=on 4pt off 2pt, opacity=0.7]
+            (0,0) circle (2.0cm);
+
+        % Segundo anillo decorativo
+        \draw[dorado, line width=1.5pt, dotted, opacity=0.5]
+            (0,0) circle (1.7cm);
+
+        % Contenido principal con sombra de texto
+        \node[text width=3.8cm, align=center,
+              font=\fontsize{20}{24}\selectfont\bfseries,
+              text=#1, inner sep=0pt]
+            at (circle.center) {#2};
+
+        % Badge premium superior con efecto metálico
+        \node[fill=dorado, text=black, font=\small\bfseries,
+              rounded corners=5pt, inner sep=5pt, anchor=north,
+              draw=amarilloambar, line width=2pt,
+              drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+              at ([yshift=0.15cm]circle.north) {\iconcheck\ EVIDENCIA};
+
+        % Puntos de luz en los cuadrantes - efecto diamante
+        \foreach \angle in {45, 135, 225, 315} {
+            \shade[inner color=dorado, outer color=#1!60!black, opacity=0.8]
+                (\angle:2.2cm) circle (3pt);
+            \draw[dorado, line width=1pt, opacity=0.6]
+                (\angle:2.2cm) circle (3pt);
+        }
+
+        % Líneas radiales de energía mejoradas
+        \foreach \angle in {0, 40, 80, 120, 160, 200, 240, 280, 320} {
+            \draw[#1!40, line width=1.2pt, opacity=0.5, line cap=round]
+                (\angle:0.5cm) -- (\angle:1.6cm);
+        }
+
+        % Destellos en puntos cardinales
+        \foreach \angle in {0, 90, 180, 270} {
+            \draw[cyan!70, line width=1.5pt, opacity=0.4]
+                (\angle:2.35cm) -- (\angle:2.45cm);
+            \draw[dorado!80, line width=1pt, opacity=0.5]
+                (\angle:2.38cm) circle (2pt);
+        }
+
+        % Partículas flotantes de energía
+        \foreach \i in {1,...,12} {
+            \pgfmathsetmacro{\randangle}{random(0,360)}
+            \pgfmathsetmacro{\randrad}{1.8+random(0,40)/100}
+            \pgfmathsetmacro{\randop}{0.3+random(0,30)/100}
+            \fill[#1, opacity=\randop] (\randangle:\randrad cm) circle (1pt);
+        }
+    \end{tikzpicture}
+    \end{center}
+    \vspace{4mm}
+}
+
+% NUEVOS ELEMENTOS VISUALES PROFESIONALES PARA DATOS CIENTÍFICOS
+
+% Gráfico de barras DESLUMBRANTE con efectos de vidrio y neón
+\newcommand{\graficabarras}[4]{%
+    % #1 = color, #2 = valor (0-100), #3 = etiqueta, #4 = subtítulo
+    \begin{center}
+    \begin{tikzpicture}[scale=0.95]
+        % Fondo premium con grid sofisticado
+        \fill[grissuave] (-0.2,-0.2) rectangle (8.2,5.2);
+        \draw[cyan!15, very thin] (0,0) grid[ystep=0.5] (8,5);
+
+        % Líneas guía de referencia con brillo
+        \foreach \y in {0,20,40,60,80,100} {
+            \draw[#1!20, line width=0.8pt, opacity=0.5] (0,\y/20) -- (8,\y/20);
+            \node[left, font=\scriptsize\bfseries, text=#1!70!black]
+                at (-0.2,\y/20) {\y\%};
+            % Destellos en el eje
+            \fill[dorado!60, opacity=0.3] (-0.15,\y/20) circle (1.5pt);
+        }
+
+        % Sombra de la barra (efecto profundidad)
+        \fill[black!30] (1.1,-0.1) rectangle (7.1,#2/20-0.1);
+
+        % Barra principal con degradado triple (efecto vidrio)
+        \shade[left color=#1!30, middle color=#1!70, right color=#1!90]
+            (1,0) rectangle (7,#2/20);
+
+        % Capa de brillo superior (efecto cristal)
+        \fill[white, opacity=0.3]
+            (1.2,#2/20-0.2) rectangle (3.5,#2/20-0.05);
+
+        % Borde exterior con doble línea
+        \draw[#1, line width=3pt] (1,0) rectangle (7,#2/20);
+        \draw[dorado!80, line width=1pt, opacity=0.6]
+            (1.05,0.05) rectangle (6.95,#2/20-0.05);
+
+        % Partículas de energía ascendentes
+        \foreach \i in {1,...,8} {
+            \pgfmathsetmacro{\randx}{1.5+random(0,50)/10}
+            \pgfmathsetmacro{\randy}{random(5,#2-5)/20}
+            \pgfmathsetmacro{\randop}{0.4+random(0,40)/100}
+            \fill[dorado, opacity=\randop] (\randx,\randy) circle (1.5pt);
+            \draw[dorado!80, opacity=\randop] (\randx,\randy) circle (1.5pt);
+        }
+
+        % Valor destacado con efecto neón
+        \node[fill=dorado, text=black, font=\Large\bfseries,
+              rounded corners=6pt, inner sep=6pt,
+              draw=amarilloambar, line width=2.5pt,
+              drop shadow={opacity=0.5, shadow xshift=4pt, shadow yshift=-4pt}]
+            at (4,#2/20+0.5) {#2\%};
+
+        % Halo de brillo alrededor del valor
+        \foreach \r in {0.1,0.15,0.2} {
+            \draw[dorado, opacity={0.2-\r}] (4,#2/20+0.5) circle (0.8+\r cm);
+        }
+
+        % Etiqueta inferior con fondo
+        \node[fill=#1!15, draw=#1!60, line width=1.5pt,
+              font=\Large\bfseries, text=#1, rounded corners=4pt,
+              inner sep=4pt, drop shadow={opacity=0.3}]
+            at (4,-0.7) {#3};
+        \node[font=\normalsize, text=gray!80] at (4,-1.2) {#4};
+
+        % Destellos en las esquinas superiores
+        \foreach \x in {1,7} {
+            \fill[cyan!60, opacity=0.5] (\x,#2/20) circle (2pt);
+            \draw[cyan!80] (\x,#2/20) circle (2pt);
+        }
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Línea temporal FUTURISTA con efectos de flujo de energía
+\newcommand{\lineatemporal}[5]{%
+    % #1=color, #2=semanas, #3=título, #4=texto inicial, #5=texto final
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        % Base con gradiente de fondo
+        \shade[top color=grissuave, bottom color=white, opacity=0.5]
+            (-0.5,-1) rectangle (#2+0.5,2.5);
+
+        % Líneas de flujo paralelas (efecto tech)
+        \draw[cyan!40, line width=1pt, opacity=0.4]
+            (0,-0.3) -- (#2,-0.3);
+        \draw[#1!30, line width=1pt, opacity=0.4]
+            (0,0.3) -- (#2,0.3);
+
+        % Degradado de intensidad progresiva
+        \shade[left color=#1!5, right color=#1!70, opacity=0.4]
+            (0,-0.7) rectangle (#2,0.7);
+
+        % Línea principal con efecto neón
+        \draw[#1, line width=6pt, opacity=0.3] (0,0) -- (#2,0);
+        \draw[#1, line width=4pt, -{Stealth[scale=2]}, line cap=round]
+            (0,0) -- (#2,0);
+
+        % Marcadores de semanas con pulsos de energía
+        \foreach \x in {0,1,...,#2} {
+            % Pulso circular
+            \foreach \r in {0.08,0.12,0.16} {
+                \draw[#1!60, opacity={0.6-\r*2}] (\x,0) circle (\r cm);
+            }
+            % Marcador vertical
+            \draw[#1!80, line width=2.5pt] (\x,-0.2) -- (\x,0.2);
+            \node[below, font=\scriptsize\bfseries, text=#1!70!black]
+                at (\x,-0.4) {S\x};
+            % Punto luminoso
+            \fill[dorado!80] (\x,0) circle (2.5pt);
+            \draw[amarilloambar, line width=1pt] (\x,0) circle (2.5pt);
+        }
+
+        % Partículas de progreso
+        \foreach \i in {1,...,15} {
+            \pgfmathsetmacro{\randx}{random(0,#2*100)/100}
+            \pgfmathsetmacro{\randy}{-0.4+random(0,80)/100}
+            \pgfmathsetmacro{\randop}{0.3+random(0,50)/100}
+            \fill[cyan!70, opacity=\randop] (\randx,\randy) circle (1pt);
+        }
+
+        % Texto inicial con efecto cristal
+        \node[above, text width=2.8cm, align=center, font=\small,
+              fill=white, draw=#1!50, line width=2pt,
+              rounded corners=4pt, inner sep=4pt,
+              drop shadow={opacity=0.3}]
+            at (0,1) {#4};
+
+        % Texto final con brillo premium
+        \node[above, text width=2.8cm, align=center, font=\small\bfseries,
+              fill=#1!15, draw=#1, line width=2.5pt,
+              rounded corners=5pt, inner sep=5pt,
+              drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+            at (#2,1) {#5};
+
+        % Halo alrededor del final
+        \foreach \r in {0.2,0.3,0.4} {
+            \draw[#1, opacity={0.3-\r/2}] (#2,1) circle (\r+0.8 cm);
+        }
+
+        % Título con badge
+        \node[font=\large\bfseries, text=#1, fill=grissuave,
+              rounded corners=5pt, inner sep=5pt,
+              draw=dorado!70, line width=1.5pt]
+            at (#2/2,2.2) {#3};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Indicador de nivel/intensidad tipo gauge
+\newcommand{\medidornivel}[3]{%
+    % #1=color, #2=porcentaje (0-100), #3=etiqueta
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % Arco de fondo
+        \draw[gray!30, line width=8pt, line cap=round]
+            (180:2) arc (180:0:2);
+
+        % Arco de progreso
+        \pgfmathsetmacro{\angulo}{180-#2*1.8}
+        \draw[#1!80!black, line width=8pt, line cap=round]
+            (180:2) arc (180:\angulo:2);
+
+        % Marcadores
+        \foreach \a in {0,30,60,90,120,150,180} {
+            \draw[gray!50, line width=1pt] (\a:1.8) -- (\a:2.2);
+        }
+
+        % Valor central
+        \node[circle, fill=#1!20, draw=#1!80!black, line width=2pt,
+              minimum size=1.5cm, font=\Large\bfseries, text=#1!90!black]
+            at (0,0) {#2\%};
+
+        % Etiqueta
+        \node[font=\small\bfseries, text=gray] at (0,-2.8) {#3};
+
+        % Indicadores de zona
+        \node[font=\tiny, text=gray] at (-2.2,-0.2) {BAJO};
+        \node[font=\tiny, text=gray] at (2.2,-0.2) {ALTO};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Comparación antes/después mejorada
+\newcommand{\antesdespues}[6]{%
+    % #1=antes%, #2=después%, #3=título, #4=color1, #5=color2, #6=métrica
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        % ANTES - Barra izquierda
+        \shade[top color=#4!40, bottom color=#4!80]
+            (0,0) rectangle (2,#1/15);
+        \draw[#4!90!black, line width=2pt] (0,0) rectangle (2,#1/15);
+        \node[font=\Large\bfseries, text=white] at (1,#1/30) {#1\%};
+        \node[below, font=\small\bfseries, text=#4!90!black] at (1,-0.5) {ANTES};
+
+        % Flecha de transformación
+        \draw[-{Stealth[scale=2]}, line width=4pt, #5!70!black]
+            (2.5,#1/25) -- (4.5,#2/25);
+        \node[above, font=\tiny\bfseries, fill=dorado!80, text=white,
+              rounded corners=2pt, inner sep=2pt] at (3.5,4) {MEJORA};
+
+        % DESPUÉS - Barra derecha
+        \shade[top color=#5!40, bottom color=#5!80]
+            (5,0) rectangle (7,#2/15);
+        \draw[#5!90!black, line width=2pt] (5,0) rectangle (7,#2/15);
+        \node[font=\Large\bfseries, text=white] at (6,#2/30) {#2\%};
+        \node[below, font=\small\bfseries, text=#5!90!black] at (6,-0.5) {DESPUÉS};
+
+        % Título superior
+        \node[font=\normalsize\bfseries] at (3.5,7.2) {#3};
+        \node[font=\small, text=gray] at (3.5,6.7) {#6};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% 16. PRUEBA SOCIAL - Testimonios/validación
+\newtcolorbox{pruebasocial}[2]{
+    enhanced,
+    colback=purpura!5,
+    colframe=purpura!70,
+    boxrule=1.5pt,
+    arc=3mm,
+    fonttitle=\small\bfseries,
+    title={\icontrophy\ #1},
+    coltitle=purpura,
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={
+        colback=purpura!15,
+        boxrule=0pt,
+        arc=2mm
+    },
+    left=5mm,
+    breakable=false,
+    before upper={\needspace{10\baselineskip}\parindent15pt},
+    overlay={
+        \node[fill=verdeturquesa, text=white, font=\tiny\bfseries,
+              rounded corners=2pt, inner sep=2pt, anchor=north east]
+              at (frame.north east) {#2};
+    }
+}
+
+% 17. EFECTO DE CONTRASTE - Comparación visual A vs B - OPTIMIZADO
+\newcommand{\comparacioncontraste}[4]{%
+    \begin{center}
+    \begin{tikzpicture}[node distance=0.5cm]
+        % Lado A (problema/antes) - MEJORADO
+        \node[
+            draw=naranja!80!black,
+            fill=naranja!12,
+            rounded corners=5pt,
+            inner sep=8pt,
+            text width=5.5cm,
+            minimum height=4cm,
+            align=left,
+            line width=2pt,
+            drop shadow={opacity=0.3}
+        ] (probA) {
+            \textbf{\Large\color{naranja!90!black}#1}\\[4mm]
+            \small #2
+        };
+        
+        % Flecha de transformación - MÁS VISIBLE
+        \draw[-{Stealth[scale=1.5]}, line width=3.5pt, color=verdeesmeralda!80!black] 
+            ([xshift=0.3cm]probA.east) -- ++(1.5cm,0);
+        \node[above, font=\tiny\bfseries, color=verdeesmeralda!80!black] 
+            at ([xshift=1.1cm]probA.east) {MEJORA};
+        
+        % Lado B (solución/después) - MEJORADO
+        \node[
+            draw=verdeesmeralda!80!black,
+            fill=verdeesmeralda!12,
+            rounded corners=5pt,
+            inner sep=8pt,
+            text width=5.5cm,
+            minimum height=4cm,
+            align=left,
+            line width=2pt,
+            drop shadow={opacity=0.3},
+            right=2cm of probA
+        ] (solB) {
+            \textbf{\Large\color{verdeesmeralda!90!black}#3}\\[4mm]
+            \small #4
+        };
+        
+        % Badge de mejora
+        \node[fill=dorado!90, text=white, font=\scriptsize\bfseries, 
+              rounded corners=3pt, inner sep=3pt, anchor=north east,
+              drop shadow={opacity=0.4}] 
+              at (solB.north east) {SOLUCIÓN};
+    \end{tikzpicture}
+    \end{center}
+}
+
+% 18. COMPLEJIDAD ÓPTIMA - Información escalonada por niveles
+\newtcolorbox{nivelbasico}{
+    enhanced,
+    colback=verdeturquesa!5,
+    colframe=verdeturquesa!50,
+    boxrule=1pt,
+    arc=2mm,
+    title={\small NIVEL BÁSICO},
+    fonttitle=\bfseries,
+    coltitle=verdeturquesa,
+    left=3mm
+}
+
+\newtcolorbox{nivelintermedio}{
+    enhanced,
+    colback=amarilloambar!5,
+    colframe=amarilloambar!70,
+    boxrule=1.5pt,
+    arc=2mm,
+    title={\small NIVEL INTERMEDIO},
+    fonttitle=\bfseries,
+    coltitle=amarilloambar!80!black,
+    left=3mm
+}
+
+\newtcolorbox{nivelavanzado}{
+    enhanced,
+    colback=naranja!5,
+    colframe=naranja!70,
+    boxrule=2pt,
+    arc=2mm,
+    title={\small NIVEL AVANZADO},
+    fonttitle=\bfseries,
+    coltitle=naranja,
+    left=3mm,
+    overlay={
+        \node[fill=purpura, text=white, font=\tiny\bfseries, 
+              rounded corners=2pt, inner sep=2pt, anchor=north east] 
+              at (frame.north east) {EXPERTO};
+    }
+}
+
+% 19. SEÑALIZACIÓN EMOCIONAL - Colores por tipo de información
+\newcommand{\infoexito}[1]{\textcolor{verdeturquesa}{\textbf{✓ #1}}}
+\newcommand{\infoalerta}[1]{\textcolor{naranja}{\textbf{⚠ #1}}}
+\newcommand{\infocritico}[1]{\textcolor{red}{\textbf{✗ #1}}}
+\newcommand{\infoprogreso}[1]{\textcolor{amarilloambar}{\textbf{⚡ #1}}}
+
+% 20. RECIPROCIDAD - Beneficio antes de pedir acción
+\newtcolorbox{beneficiogratuito}[1]{
+    enhanced,
+    colback=verdeturquesa!8,
+    colframe=verdeturquesa,
+    boxrule=2pt,
+    arc=4mm,
+    fonttitle=\bfseries,
+    title={\iconcheck\ BENEFICIO INCLUIDO: #1},
+    coltitle=white,
+    attach boxed title to top center={yshift=-3mm},
+    boxed title style={
+        colback=verdeturquesa,
+        boxrule=0pt,
+        arc=3mm,
+        drop shadow={opacity=0.3}
+    },
+    drop shadow={opacity=0.2},
+    left=6mm,
+    right=6mm
+}
+
+% 21. ANCLAJE DE PRECIOS/VALORES - Comparación de opciones
+\newcommand{\anclajevalor}[3]{%
+    \begin{tcolorbox}[
+        enhanced,
+        colback=grissuave,
+        colframe=azulprofesional!50,
+        boxrule=1pt,
+        arc=2mm,
+        left=3mm,
+        right=3mm
+    ]
+    \begin{tabular}{@{}p{8cm}p{4cm}@{}}
+        \textbf{#1} & \textcolor{grissuave!50!black}{\small #2} \\[1mm]
+        \textbf{#3} & \textcolor{verdeturquesa}{\textbf{RECOMENDADO}}
+    \end{tabular}
+    \end{tcolorbox}
+}
+
+% 22. GAMIFICACIÓN - Niveles de logro
+\newcommand{\logro}[3]{%
+    \begin{tikzpicture}
+        \node[
+            star,
+            star points=5,
+            star point ratio=2.5,
+            draw=#1,
+            fill=#1!30,
+            minimum size=1.5cm,
+            drop shadow={opacity=0.3}
+        ] at (0,0) {};
+        \node[font=\small\bfseries, text=#1!80!black] at (0,0) {#2};
+        \node[below, font=\tiny, text width=2cm, align=center] at (0,-1.2) {#3};
+    \end{tikzpicture}
+}
+
+% 23. CALL TO ACTION - Botón de acción prominente - OPTIMIZADO
+\newcommand{\calltoaction}[1]{%
+    \begin{center}
+    \begin{tikzpicture}
+        \node[
+            rectangle,
+            rounded corners=8pt,
+            fill=verdeesmeralda!85!black,
+            text=white,
+            font=\Large\bfseries,
+            inner sep=12pt,
+            minimum width=12cm,
+            minimum height=1.5cm,
+            drop shadow={opacity=0.4, shadow xshift=3pt, shadow yshift=-3pt},
+            line width=2pt,
+            draw=verdeesmeralda!90
+        ] (cta) {#1};
+
+        % Icono de acción
+        \node[fill=dorado!90, circle, minimum size=0.8cm,
+              anchor=west, text=white, font=\Large\bfseries,
+              drop shadow={opacity=0.3}]
+              at ([xshift=-0.4cm]cta.west) {→};
+    \end{tikzpicture}
+    \end{center}
+    \vspace{3mm}
+}
+
+% 24. CHUNKING VISUAL - Agrupación de información relacionada
+\newtcolorbox{grupoinfo}[1]{
+    enhanced,
+    colback=azulprofesional!3,
+    colframe=azulprofesional!40,
+    boxrule=0pt,
+    frame hidden,
+    borderline west={2pt}{0pt}{azulprofesional},
+    borderline north={2pt}{0pt}{azulprofesional!30},
+    title={\small\bfseries #1},
+    coltitle=azulprofesional,
+    fonttitle=\small\bfseries,
+    left=4mm,
+    top=3mm
+}
+
+% Bibliography - Cambiado a estilo numeric compatible con BasicTeX
+% MUST be loaded before hyperref
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+% Hyperref - Load AFTER biblatex
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=azulprofesional,
+    urlcolor=azulprofesional,
+    citecolor=verdeturquesa
+}
+
+% Headers and footers
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+
+% Define subtitle command for book class
+\providecommand{\subtitle}[1]{%
+  \def\@subtitle{#1}%
+}
+
+% Title page information
+\title{Los desafíos no resueltos del rendimiento}
+\subtitle{Sincronización Integral del Rendimiento}
+\author{ MgC Claudio Abarca Vargas}
+\date{Noviembre 2025}
+
+% Custom cover page command - DISEÑO MEJORADO
+\newcommand{\makecover}{
+    \begin{titlepage}
+        \pagecolor{black}
+        \color{white}
+        \begin{tikzpicture}[remember picture,overlay]
+            % Fondo con degradado más sofisticado
+            \shade[top color=black, bottom color=azulprofesional!20!black, middle color=black]
+                (current page.south west) rectangle (current page.north east);
+
+            % Elementos geométricos decorativos de fondo
+            \foreach \i in {1,...,8} {
+                \pgfmathsetmacro{\opacity}{0.03*\i}
+                \pgfmathsetmacro{\size}{25-2*\i}
+                \node[circle, draw=dorado, line width=0.5pt, minimum size=\size cm, opacity=\opacity]
+                    at ([xshift=8cm, yshift=-3cm]current page.center) {};
+            }
+
+            % Premium badge mejorado - esquina superior derecha
+            \node[fill=dorado!90, text=black, font=\tiny\bfseries,
+                  rounded corners=3pt, inner sep=5pt,
+                  anchor=north east,
+                  drop shadow={opacity=0.5}]
+                  at ([xshift=-1.5cm, yshift=-1.5cm]current page.north east)
+                {BASADO EN EVIDENCIA};
+
+            % ========== TÍTULO PRINCIPAL - MÁS IMPACTANTE ==========
+            \node[text width=0.9\textwidth, align=center,
+                  font=\fontsize{42}{52}\selectfont\bfseries,
+                  anchor=north]
+                at ([yshift=-3.5cm]current page.north) (title) {
+                \textcolor{dorado!95}{LOS DESAFÍOS}\\[0.3cm]
+                \textcolor{dorado!95}{NO RESUELTOS}\\[0.3cm]
+                \textcolor{dorado!95}{DEL RENDIMIENTO}
+            };
+
+            % Marco decorativo alrededor del título
+            \draw[dorado!70, line width=1.5pt, rounded corners=10pt, opacity=0.6]
+                ([xshift=-7cm, yshift=1cm]title.north) rectangle
+                ([xshift=7cm, yshift=-0.8cm]title.south);
+
+            % Línea decorativa bajo título - DISEÑO MODERNO
+            \draw[dorado!95, line width=4pt, line cap=round]
+                ([xshift=-5cm, yshift=-0.9cm]title.south) --
+                ([xshift=5cm, yshift=-0.9cm]title.south);
+            \draw[dorado!60, line width=2pt, line cap=round]
+                ([xshift=-5.5cm, yshift=-1.2cm]title.south) --
+                ([xshift=5.5cm, yshift=-1.2cm]title.south);
+
+            % ========== SUBTÍTULO - MEJOR JERARQUÍA ==========
+            \node[below=2cm of title, text width=0.85\textwidth, align=center,
+                  font=\LARGE\bfseries, text=white!95] (subtitle) {
+                \textcolor{verdeesmeralda!95}{Sincronización Integral del Rendimiento}
+            };
+
+            \node[below=0.8cm of subtitle, text width=0.82\textwidth, align=center,
+                  font=\large, text=white!85] (desc) {
+                \textit{El Modelo Csav: Metodología Unificada para la}\\[0.15cm]
+                \textit{Adaptación Muscular, Tendinosa y Metabólica}
+            };
+
+            % ========== PILARES CSAV - DISEÑO CIRCULAR PREMIUM ==========
+            \node[below=2.8cm of desc] (pillars) {
+                \begin{tikzpicture}
+                    % C - Colágeno
+                    \node[circle,
+                          fill=verdeturquesa!85!black, draw=verdeturquesa!95, line width=3.5pt,
+                          inner sep=15pt, text=white,
+                          minimum size=2.8cm,
+                          drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+                          at (-5,0) (c) {\textbf{\fontsize{32}{38}\selectfont C}};
+                    \node[below=0.15cm of c, text=white, font=\small\bfseries] {\textbf{Colágeno}};
+
+                    % S - Stiffness
+                    \node[circle,
+                          fill=naranja!85!black, draw=naranja!95, line width=3.5pt,
+                          inner sep=15pt, text=white,
+                          minimum size=2.8cm,
+                          drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+                          at (-1.67,0) (s) {\textbf{\fontsize{32}{38}\selectfont S}};
+                    \node[below=0.15cm of s, text=white, font=\small\bfseries] {\textbf{Stiffness}};
+
+                    % a - Adaptación Neural
+                    \node[circle,
+                          fill=azulprofesional!85!black, draw=azulprofesional!95, line width=3.5pt,
+                          inner sep=15pt, text=white,
+                          minimum size=2.8cm,
+                          drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+                          at (1.67,0) (a) {\textbf{\fontsize{32}{38}\selectfont a}};
+                    \node[below=0.15cm of a, text=white, font=\small\bfseries, align=center, text width=2.5cm]
+                          {\textbf{Activación Neural}};
+
+                    % v - Vías Metabólicas
+                    \node[circle,
+                          fill=purpura!85!black, draw=purpura!95, line width=3.5pt,
+                          inner sep=15pt, text=white,
+                          minimum size=2.8cm,
+                          drop shadow={opacity=0.5, shadow xshift=3pt, shadow yshift=-3pt}]
+                          at (5,0) (v) {\textbf{\fontsize{32}{38}\selectfont v}};
+                    \node[below=0.15cm of v, text=white, font=\small\bfseries, align=center, text width=2.5cm]
+                          {\textbf{Vías Metabólicas}};
+
+                    % Conectores sutiles entre pilares (arcos curvados)
+                    \draw[white!25, line width=1.5pt, ->, >=stealth]
+                          (c.east) to[bend left=15] (s.west);
+                    \draw[white!25, line width=1.5pt, ->, >=stealth]
+                          (s.east) to[bend left=15] (a.west);
+                    \draw[white!25, line width=1.5pt, ->, >=stealth]
+                          (a.east) to[bend left=15] (v.west);
+                \end{tikzpicture}
+            };
+
+            % Descripción debajo de pilares - MEJOR PRESENTADA
+            \node[below=2.3cm of pillars, text width=0.78\textwidth, align=center,
+                  font=\normalsize, text=white!85] (description) {
+                \textit{Marco integrado para la sincronización músculo-tendinosa}\\[0.1cm]
+                \textit{y la gestión de la interferencia metabólica}
+            };
+
+            % ========== SECCIÓN INFERIOR: AUTOR ==========
+            % Caja con fondo para el autor
+            \node[above=4.5cm of current page.south] (authorbox) {
+                \begin{tikzpicture}
+                    \node[fill=azulprofesional!15!black, rounded corners=8pt,
+                          inner sep=15pt, text width=10cm, align=center,
+                          draw=dorado!50, line width=1.5pt,
+                          drop shadow={opacity=0.4}] {
+                        \textcolor{white!95}{\Large\bfseries PhD(c) MgC Claudio Abarca Vargas}\\[0.3cm]
+                        \textcolor{white!75}{\normalsize Noviembre 2025}
+                    };
+                \end{tikzpicture}
+            };
+
+            % Línea dorada inferior - DISEÑO DOBLE
+            \draw[dorado!95, line width=5pt, line cap=round]
+                ([yshift=2cm]current page.south west) --
+                ([yshift=2cm]current page.south east);
+            \draw[dorado!60, line width=2pt, line cap=round]
+                ([yshift=2.3cm]current page.south west) --
+                ([yshift=2.3cm]current page.south east);
+
+            % Nota SMT/SIR - MEJOR DISEÑADA
+            \node[fill=black!40, rounded corners=5pt, inner sep=6pt,
+                  anchor=south west, text=white!70, font=\scriptsize]
+                at ([xshift=1.5cm, yshift=0.5cm]current page.south west) {
+                \textbf{SMT:} Sincronización Músculo-Tendinosa\\
+                \textbf{SIR:} Sincronización Integral del Rendimiento
+            };
+
+        \end{tikzpicture}
+    \end{titlepage}
+    \nopagecolor
+}
+
+% Back cover
+\newcommand{\makebackcover}{
+    \clearpage
+    \thispagestyle{empty}
+    \pagecolor{black}
+    \color{white}
+    
+    \vspace*{3cm}
+    
+    \begin{center}
+    \begin{minipage}{0.85\textwidth}
+        
+        {\Large\textbf{\textcolor{dorado}{¿Por qué los atletas se lesionan cuando mejoran su fuerza?}}}\\[1cm]
+        
+        {\large
+        Durante décadas, el entrenamiento deportivo ha tratado la fuerza y la resistencia como disciplinas separadas. Pero el cuerpo humano no funciona en compartimentos estancos. Los músculos se fortalecen en semanas, los tendones requieren meses, y las rutas metabólicas pueden sabotearse entre sí en cuestión de horas.}\\[1cm]
+        
+        {\Large\textbf{Este libro revela las dos brechas críticas que la ciencia tradicional ha ignorado:}}\\[0.5cm]
+        
+        \begin{itemize}[leftmargin=2cm]
+            \item \textcolor{verdeturquesa}{\textbf{La brecha músculo-tendón:}} Cómo el tejido conectivo determina tu verdadero límite de rendimiento
+            \item \textcolor{azulprofesional}{\textbf{La interferencia molecular:}} Por qué entrenar más no siempre significa progresar más
+        \end{itemize}
+        
+        \vspace{1cm}
+        
+        {\large
+        El modelo \textbf{Csav} (Colágeno-Stiffness-Adaptación Neural-Vías Metabólicas) ofrece por primera vez un marco unificado basado en evidencia que sincroniza las adaptaciones estructurales y metabólicas. No es teoría: son protocolos validados científicamente, aplicables desde el primer día.}\\[1cm]
+        
+        \textcolor{dorado}{\Large\textbf{Para entrenadores, fisioterapeutas y atletas}} {\large que buscan resultados sostenibles más allá del siguiente ciclo de entrenamiento.}\\[2cm]
+        
+        % Author credentials box
+        \begin{tcolorbox}[
+            colback=azulprofesional!15,
+            colframe=dorado,
+            arc=3mm,
+            boxrule=2pt,
+            left=5mm,
+            right=5mm,
+            top=5mm,
+            bottom=5mm
+        ]
+        {\small\textbf{Dr. Claudio Abarca Vargas} --- Magíster en Ciencias de la Actividad Física (UCSH, 6.8/7.0), PhD en Ciencias de la Actividad Física (UMCE, en curso). Creador del modelo Csav, ha integrado fisiología molecular, biomecánica tendinosa y ciencias del entrenamiento en una metodología coherente respaldada por más de 50 estudios peer-reviewed. Desarrollador de ThoraxAI (evaluación postural) y ActionBooster (prescripción de ejercicio basada en evidencia).}
+        \end{tcolorbox}
+        
+    \end{minipage}
+    \end{center}
+    
+    \vfill
+    
+    % Bottom line
+    \begin{tikzpicture}[remember picture,overlay]
+        \draw[line width=3pt, draw=dorado] 
+            ([yshift=2.5cm]current page.south west) -- ([yshift=2.5cm]current page.south east);
+    \end{tikzpicture}
+    
+    \nopagecolor
+    \clearpage
+}
+
+% Final back page (spine summary)
+\newcommand{\makefinalpage}{
+    \clearpage
+    \thispagestyle{empty}
+    \pagecolor{azulprofesional!5}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[azulprofesional!5] (current page.south west) rectangle (current page.north east);
+        
+        % Centered logo/seal concept
+        \node[circle, draw=dorado, line width=3pt, minimum size=8cm, fill=white] 
+            at (current page.center) (seal) {};
+            
+        \node[text width=6cm, align=center, font=\Large\bfseries] at (seal.center) {
+            \textcolor{azulprofesional}{MODELO}\\[0.3cm]
+            \textcolor{dorado}{\fontsize{36}{42}\selectfont Csav}\\[0.3cm]
+            \textcolor{purpura}{SINCRONIZACIÓN}\\
+            \textcolor{verdeturquesa}{INTEGRAL}
+        };
+        
+        % Four pillars around
+        \node[above=1cm of seal, font=\small\bfseries, text=azulprofesional] {
+            \textbf{C} --- Colágeno
+        };
+        \node[below=1cm of seal, font=\small\bfseries, text=verdeturquesa] {
+            \textbf{v} --- VO$_2$ Control
+        };
+        \node[left=2.5cm of seal, font=\small\bfseries, text=purpura] {
+            \textbf{S} --- Stiffness
+        };
+        \node[right=2.5cm of seal, font=\small\bfseries, text=naranja] {
+            \textbf{a} --- Activación
+        };
+        
+        % Bottom text
+        \node[above=1.5cm of current page.south, font=\footnotesize, text=azulprofesional!70] {
+            \textit{``La excelencia no se alcanza entrenando más, sino sincronizando mejor''}
+        };
+        
+    \end{tikzpicture}
+    \nopagecolor
+    \clearpage
+}
+
+% Begin document
+\begin{document}
+
+% Custom cover instead of standard maketitle
+\makecover
+
+% Front matter
+\frontmatter
+
+\cleardoublepage
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+\cleardoublepage
+\listoftables
+
+% Main content
+\mainmatter
+
+% Sobre el autor
+\include{chapters/00-sobre-autor}
+
+% Resumen ejecutivo
+\include{chapters/00-resumen}
+
+\part{Fundamentos Teóricos – Los Desafíos No Resueltos del Rendimiento}
+\include{chapters/01-introduccion}
+\include{chapters/02-pilar-i-tejido-conectivo}
+\include{chapters/03-pilar-ii-interferencia}
+
+\part{La Metodología ``Csav'' – Operacionalización y Periodización}
+\include{chapters/04-pilares-csav}
+\include{chapters/05-macrociclo-smt-sir}
+\include{chapters/06-microciclo}
+
+\part{Aplicaciones por Deporte y Etapa}
+\include{chapters/07-fuerza-potencia}
+\include{chapters/08-deportes-equipo}
+\include{chapters/09-deportes-resistencia}
+\include{chapters/10-etapas-atleta}
+
+\part{Monitoreo, Implementación y Futuro}
+\include{chapters/11-metricas-seguimiento}
+\include{chapters/13-sintesis-metodologica}
+\include{chapters/12-conclusiones}
+
+% Back matter
+\backmatter
+
+% Bibliography
+\printbibliography
+
+% Appendices
+\appendix
+% TODO: Crear estos apéndices faltantes
+%\include{chapters/apendice-a-protocolos}
+%\include{chapters/apendice-b-ejercicios}
+%\include{chapters/apendice-c-glosario}
+\include{chapters/apendice-d-psicologia-aplicada}
+\include{chapters/apendice-e-tarjetas}
+
+% Back covers
+\makebackcover
+\makefinalpage
+
+\end{document}
